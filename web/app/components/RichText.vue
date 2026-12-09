@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Minimal Portable Text renderer: paragraphs, line breaks, links, and the red accent
 // (the CMS editor's "italic" button marks accent text).
-const props = defineProps<{ blocks?: any[] }>()
+// `accent` swaps the classes on accent text; set --rich-gap on the element to change the paragraph gap.
+const props = withDefaults(defineProps<{ blocks?: any[], accent?: string }>(), { accent: 'text-red' })
 
 const paragraphs = computed(() => (props.blocks ?? [])
   .filter(b => b?._type === 'block')
@@ -16,11 +17,11 @@ const paragraphs = computed(() => (props.blocks ?? [])
 </script>
 
 <template>
-  <div class="rich">
-    <p v-for="(spans, i) in paragraphs" :key="i">
+  <div class="whitespace-pre-line">
+    <p v-for="(spans, i) in paragraphs" :key="i" class="not-first:mt-[var(--rich-gap,1.3rem)]">
       <template v-for="(s, j) in spans" :key="j">
-        <a v-if="s.href" :href="s.href" :class="{ accent: s.accent }" target="_blank" rel="noopener">{{ s.text }}</a>
-        <span v-else-if="s.accent" class="accent">{{ s.text }}</span>
+        <a v-if="s.href" :href="s.href" class="link-dotted" :class="s.accent && accent" target="_blank" rel="noopener">{{ s.text }}</a>
+        <span v-else-if="s.accent" :class="accent">{{ s.text }}</span>
         <template v-else>{{ s.text }}</template>
       </template>
     </p>

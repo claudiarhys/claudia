@@ -48,268 +48,128 @@ const galleryIndex = (w: number, i: number) =>
 const open = ref<number | null>(null)
 
 const external = (url: string) => /^https?:/.test(url)
+
+// pill buttons, in the colours the CMS offers
+const pill = 'inline-flex h-27 items-center justify-center rounded-full font-hand text-[1.8rem] leading-none tracking-[0.1rem] whitespace-nowrap transition-colors phone:h-26 phone:w-138 phone:text-[1.4rem] phone:tracking-[0.05rem]'
+const pills: Record<string, string> = {
+  pink: 'w-188 bg-pink text-white hover:bg-blue/80',
+  blue: 'w-188 bg-blue text-white hover:bg-pink/80',
+  green: 'w-188 bg-green text-white hover:bg-pink/80',
+  outline: 'w-216 border-[0.2rem] border-green bg-blush text-pink hover:border-pink hover:bg-pink hover:text-white',
+}
+// the highlighted phrases in the bio take these in turn
+const highlights = ['bg-pink', 'bg-green', 'bg-blue']
+// the links under the greeting (the ghost between them is one too)
+const jump = 'absolute top-295 text-[1.5rem] leading-13 tracking-[0.4rem] hover:text-pink phone:relative phone:top-auto phone:right-auto phone:left-auto phone:text-[1.4rem] phone:tracking-[0.25rem]'
+// section headings, each with a star stuck on
+const title = 'absolute w-346 phone:relative phone:top-auto phone:left-auto phone:w-auto'
+const titleText = 'text-center font-loud text-[10rem] leading-90 tracking-[0.1rem] whitespace-nowrap phone:text-[5.6rem] phone:leading-56'
+const titleStar = 'absolute w-56 -rotate-6 phone:-top-24 phone:right-64 phone:left-auto phone:w-36'
+// the scrolling strips of names
+const strip = 'absolute left-0 w-full text-[1.6rem] leading-22 tracking-[0.5rem] text-black phone:static phone:my-20 phone:text-[1.4rem] phone:tracking-[0.35rem]'
 </script>
 
 <template>
-  <main class="folio">
+  <main class="overflow-x-clip bg-paper font-hand tracking-normal text-ink">
     <div class="canvas">
-      <section class="hero">
-        <h1 class="hello enter" style="--d: 0.05s">
-          <span><span class="c-blue">{{ hello.first }}</span><span class="c-pink">{{ hello.rest }}</span></span>
-          <Pic class="hello__photo" :image="page.photo" :dw="140" :pw="90" eager />
-          <span class="c-green">{{ page.hello_end }}</span>
+      <section class="relative h-500 phone:h-auto phone:px-16 phone:pt-60">
+        <h1 class="absolute top-171 left-200 flex w-624 items-start justify-center font-loud text-[10rem] leading-90 tracking-[0.1rem] whitespace-nowrap animation-delay-50 motion-safe:animate-rise phone:static phone:w-auto phone:flex-wrap phone:text-[5.6rem] phone:leading-52">
+          <span><span class="text-blue">{{ hello.first }}</span><span class="text-pink">{{ hello.rest }}</span></span>
+          <Pic class="mr-22 ml-4 w-140 flex-none phone:mr-0 phone:ml-6 phone:w-84" :image="page.photo" :dw="140" :pw="90" eager />
+          <span class="text-green phone:-mt-12 phone:basis-full phone:text-center">{{ page.hello_end }}</span>
         </h1>
-        <nav class="jump enter" style="--d: 0.2s" aria-label="on this page">
-          <a class="jump__web" href="#web-design">web-design</a>
-          <NuxtLink class="ghost" to="/" :aria-label="page.ghost_label">
-            <Pic :image="page.ghost" :dw="74" :pw="56" alt="" eager />
-            <span class="ghost__label" aria-hidden="true">{{ page.ghost_label }}</span>
+        <nav class="animation-delay-200 motion-safe:animate-rise phone:mt-30 phone:flex phone:items-start phone:justify-between phone:px-10" aria-label="on this page">
+          <a :class="[jump, 'left-200 underline decoration-pink decoration-[0.1rem] underline-offset-[0.35rem]']" href="#web-design">web-design</a>
+          <NuxtLink
+            :class="[jump, 'group left-602 w-74 motion-safe:animate-ghost motion-reduce:-translate-y-11 motion-reduce:rotate-1 phone:-mt-10 phone:w-56']"
+            to="/" :aria-label="page.ghost_label"
+          >
+            <Pic class="w-full" :image="page.ghost" :dw="74" :pw="56" alt="" eager />
+            <span
+              class="absolute top-full left-1/2 -translate-x-1/2 translate-y-2 font-loud text-[1.3rem] tracking-[0.05rem] whitespace-nowrap text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 phone:text-[1.1rem] phone:opacity-100"
+              aria-hidden="true"
+            >{{ page.ghost_label }}</span>
           </NuxtLink>
-          <a class="jump__art" href="#digital-art">digital art</a>
+          <a :class="[jump, 'right-200 underline decoration-green decoration-[0.1rem] underline-offset-[0.35rem]']" href="#digital-art">digital art</a>
         </nav>
       </section>
 
-      <section class="about">
-        <Pic class="sticker sticker--left" :image="page.sticker_left" :dw="71" :pw="40" alt="" />
-        <Pic class="sticker sticker--right" :image="page.sticker_right" :dw="74" :pw="44" alt="" />
-        <p v-reveal class="reveal bio">
-          <span v-for="(line, i) in bioLines" :key="i" class="bio__line"><template v-for="(s, j) in line" :key="j"><mark v-if="s.hl != null" :class="`hl hl--${s.hl}`">{{ s.text }}</mark><template v-else>{{ s.text }}</template></template>{{ ' ' }}</span>
+      <section class="relative h-530 phone:h-auto phone:px-20 phone:pt-110 phone:pb-40 phone:text-center">
+        <Pic class="absolute top-63 left-72 w-71 -rotate-9 phone:top-16 phone:left-24 phone:w-36" :image="page.sticker_left" :dw="71" :pw="40" alt="" />
+        <Pic class="absolute top-221 left-887 w-74 rotate-10 phone:top-40 phone:right-26 phone:left-auto phone:w-42" :image="page.sticker_right" :dw="74" :pw="44" alt="" />
+        <p v-reveal class="reveal absolute top-141 left-200 w-643 text-center text-[1.8rem] leading-18 tracking-[0.7rem] phone:static phone:w-auto phone:text-[1.5rem] phone:leading-21 phone:tracking-[0.22rem]">
+          <span v-for="(line, i) in bioLines" :key="i" class="block whitespace-nowrap phone:inline phone:whitespace-normal"><template v-for="(s, j) in line" :key="j"><mark v-if="s.hl != null" class="-ml-3 pl-5 text-white phone:m-0 phone:box-decoration-clone phone:py-1 phone:pr-2 phone:pl-4" :class="highlights[s.hl]">{{ s.text }}</mark><template v-else>{{ s.text }}</template></template>{{ ' ' }}</span>
         </p>
-        <a v-reveal class="reveal pill pill--pink cta" :href="`mailto:${site.email}`">{{ page.cta_label }}</a>
+        <a v-reveal class="reveal absolute top-309 left-418 phone:static phone:mt-26" :class="[pill, pills.pink]" :href="`mailto:${site.email}`">{{ page.cta_label }}</a>
       </section>
 
-      <section id="web-design" class="web">
-        <div class="title title--web">
-          <Pic class="title__star" :image="page.star" :dw="56" :pw="36" alt="" />
-          <h2><span class="c-pink">{{ page.web_heading_start }}</span><span class="c-green">{{ page.web_heading_end }}</span></h2>
+      <section id="web-design" class="relative h-1162 scroll-mt-0 phone:h-auto phone:pt-50">
+        <div :class="[title, 'top-76 left-150']">
+          <Pic :class="[titleStar, '-top-28 left-271']" :image="page.star" :dw="56" :pw="36" alt="" />
+          <h2 :class="titleText"><span class="text-pink">{{ page.web_heading_start }}</span><span class="text-green">{{ page.web_heading_end }}</span></h2>
         </div>
-        <RichText class="web__intro" :blocks="page.web_intro" />
-        <MarqueeStrip class="strip strip--labels" :items="list(page.labels)" :seconds="55" />
-        <ul class="grid">
-          <li v-for="p in projects" :key="p.slug" v-reveal class="reveal card">
-            <component :is="p.url ? 'a' : 'div'" :href="p.url || undefined" :target="p.url ? '_blank' : undefined" :rel="p.url ? 'noopener' : undefined" class="card__shot">
-              <Pic :image="p.image" :dw="309" :pw="260" />
+        <RichText
+          class="absolute top-62 left-527 w-400 text-[1.4rem] leading-11 tracking-[0.25rem] [--rich-gap:1rem] phone:static phone:mt-16 phone:w-auto phone:px-20 phone:text-center phone:text-[1.3rem] phone:leading-15 phone:tracking-[0.15rem]"
+          accent="font-loud text-[1.6rem] tracking-[0.1rem] text-black phone:text-[1.5rem]" :blocks="page.web_intro"
+        />
+        <MarqueeStrip :class="[strip, 'top-224']" :items="list(page.labels)" :seconds="55" />
+        <ul class="absolute top-303 left-36 grid grid-cols-[repeat(3,30.9rem)] gap-x-10 gap-y-19 phone:static phone:grid-cols-[26rem] phone:justify-center phone:gap-y-24">
+          <li v-for="p in projects" :key="p.slug" v-reveal class="reveal text-center">
+            <component :is="p.url ? 'a' : 'div'" :href="p.url || undefined" :target="p.url ? '_blank' : undefined" :rel="p.url ? 'noopener' : undefined" class="block aspect-309/184 overflow-hidden">
+              <Pic class="size-full object-cover transition-transform duration-400 ease-soft [a:hover>&]:scale-103" :image="p.image" :dw="309" :pw="260" />
             </component>
-            <h3 class="card__title">{{ p.portfolio_title || p.title }}</h3>
-            <p class="card__role">{{ p.portfolio_role || p.role }}</p>
+            <h3 class="mt-11 font-loud text-[1.8rem] leading-24 tracking-[0.1rem] phone:text-[1.7rem]">{{ p.portfolio_title || p.title }}</h3>
+            <p class="text-[1.2rem] leading-18 tracking-[0.1rem] text-pink phone:text-[1.25rem]">{{ p.portfolio_role || p.role }}</p>
           </li>
         </ul>
-        <MarqueeStrip class="strip strip--artists" :items="list(page.artists)" :label="page.artists_label" :seconds="60" />
+        <MarqueeStrip :class="[strip, 'top-1099']" :items="list(page.artists)" :label="page.artists_label" :seconds="60" />
       </section>
 
-      <section id="digital-art" class="art">
-        <div class="title title--art">
-          <Pic class="title__star" :image="page.star" :dw="56" :pw="36" alt="" />
-          <h2><span class="c-pink">{{ page.art_heading_start }}</span>{{ ' ' }}<span class="c-green">{{ page.art_heading_end }}</span></h2>
+      <section id="digital-art" class="relative pt-297 phone:pt-50">
+        <div :class="[title, 'top-113 left-339']">
+          <Pic :class="[titleStar, '-top-30 left-212']" :image="page.star" :dw="56" :pw="36" alt="" />
+          <h2 :class="titleText"><span class="text-pink">{{ page.art_heading_start }}</span>{{ ' ' }}<span class="text-green">{{ page.art_heading_end }}</span></h2>
         </div>
         <article
-          v-for="(w, wi) in works" :key="w.slug" v-reveal class="reveal work"
+          v-for="(w, wi) in works" :key="w.slug" v-reveal
+          class="reveal relative h-[calc(var(--h)*0.1rem)] phone:h-auto" :class="wi ? 'mt-[calc(var(--gap)*0.1rem)] phone:mt-50' : 'phone:mt-40'"
           :style="{ '--h': w.height, '--gap': w.gap ?? 0, '--bx': w.box.x, '--by': w.box.y, '--bw': w.box.w, '--bh': w.box.h }"
         >
-          <div class="collage">
+          <!-- --u is one canvas pixel of the collage: 0.1rem on the desktop canvas, scaled to fit a 260-wide box on the phone -->
+          <div class="absolute top-[calc(var(--by)*var(--u))] left-[calc(var(--bx)*var(--u))] h-[calc(var(--bh)*var(--u))] w-[calc(var(--bw)*var(--u))] [--u:0.1rem] phone:relative phone:top-auto phone:left-auto phone:mx-auto phone:h-[calc(26rem*var(--bh)/var(--bw))] phone:w-260 phone:[--u:calc(26rem/var(--bw))]">
             <button
-              v-for="(b, bi) in w.boxes" :key="bi" type="button" class="collage__item" :class="{ 'collage__item--shadow': b.shadow }"
+              v-for="(b, bi) in w.boxes" :key="bi" type="button"
+              class="absolute top-[calc((var(--y)_-_var(--by))*var(--u))] left-[calc((var(--x)_-_var(--bx))*var(--u))] w-[calc(var(--w)*var(--u))] cursor-zoom-in transition-transform duration-250 ease-soft hover:scale-103 hover:rotate-[-0.6deg]"
+              :class="b.shadow && 'drop-shadow-[0.8rem_0.1rem_0.4rem_rgb(0_0_0/0.06)]'"
               :style="{ '--x': b.x, '--y': b.y, '--w': b.w, 'z-index': b.z }"
               :aria-label="`open ${w.title}, image ${bi + 1}`" @click="open = galleryIndex(wi, bi)"
             >
-              <Pic :image="b.image" :dw="b.w" :pw="Math.round(b.w * 260 / w.box.w)" alt="" />
+              <Pic class="w-full" :image="b.image" :dw="b.w" :pw="Math.round(b.w * 260 / w.box.w)" alt="" />
             </button>
           </div>
-          <div class="work__text" :style="{ '--tx': w.text_x, '--ty': w.text_y, '--tw': w.text_w, '--ta': w.text_align }">
-            <h3>{{ w.title }}</h3>
-            <p>{{ w.blurb }}</p>
-            <a v-if="w.url" class="pill pill--green" :href="w.url" target="_blank" rel="noopener">{{ w.link_label }}</a>
+          <div
+            class="absolute top-[calc(var(--ty)*0.1rem)] left-[calc(var(--tx)*0.1rem)] w-[calc(var(--tw)*0.1rem)] [text-align:var(--ta)] phone:static phone:mt-24 phone:w-auto phone:px-16 phone:text-center"
+            :style="{ '--tx': w.text_x, '--ty': w.text_y, '--tw': w.text_w, '--ta': w.text_align }"
+          >
+            <h3 class="font-loud text-[4rem] leading-40 tracking-[0.1rem] whitespace-nowrap phone:text-[2.6rem] phone:leading-28 phone:whitespace-normal">{{ w.title }}</h3>
+            <p class="mt-6 text-[2rem] leading-24 tracking-[0.1rem] text-pink phone:text-[1.6rem] phone:leading-19">{{ w.blurb }}</p>
+            <a v-if="w.url" class="mt-29 phone:mt-16" :class="[pill, pills.green]" :href="w.url" target="_blank" rel="noopener">{{ w.link_label }}</a>
           </div>
         </article>
       </section>
 
-      <footer class="outro">
-        <Pic class="outro__logo" :image="page.logo" :dw="322" :pw="220" />
-        <ul class="outro__buttons">
+      <footer class="relative pt-146 text-center phone:pt-70">
+        <Pic class="mx-auto w-322 phone:w-220" :image="page.logo" :dw="322" :pw="220" />
+        <ul class="relative z-1 mt-39 flex justify-center gap-20 phone:mt-30 phone:flex-wrap phone:gap-10 phone:px-16">
           <li v-for="b in page.buttons" :key="b.label">
-            <NuxtLink v-if="!external(b.url) && !b.url.startsWith('mailto:')" class="pill" :class="`pill--${b.color}`" :to="b.url">{{ b.label }}</NuxtLink>
-            <a v-else class="pill" :class="`pill--${b.color}`" :href="b.url" :target="external(b.url) ? '_blank' : undefined" :rel="external(b.url) ? 'noopener' : undefined">{{ b.label }}</a>
+            <NuxtLink v-if="!external(b.url) && !b.url.startsWith('mailto:')" :class="[pill, pills[b.color]]" :to="b.url">{{ b.label }}</NuxtLink>
+            <a v-else :class="[pill, pills[b.color]]" :href="b.url" :target="external(b.url) ? '_blank' : undefined" :rel="external(b.url) ? 'noopener' : undefined">{{ b.label }}</a>
           </li>
         </ul>
-        <div class="outro__band" />
+        <!-- a band of colour behind the buttons, as wide as the window -->
+        <div class="mx-[calc((100vw-100%)/-2)] -mt-18 h-140 bg-blush phone:-mt-14 phone:h-70" />
       </footer>
     </div>
     <LightBox v-model="open" :images="gallery" />
   </main>
 </template>
-
-<style scoped>
-.folio {
-  --pink: #f6106c; --green: #a5c008; --blue: #14a4db; --blush: #ffeff6; --paper: #fdfdff;
-  --hand: 'Nanum Pen Script', 'Comic Sans MS', cursive;
-  --loud: 'Sunshiney', 'Comic Sans MS', cursive;
-  background: var(--paper); color: var(--ink); font-family: var(--hand); letter-spacing: 0;
-}
-.c-pink { color: var(--pink); } .c-green { color: var(--green); } .c-blue { color: var(--blue); }
-:deep(img) { width: 100%; }
-h1, h2, h3, p, ul { margin: 0; padding: 0; font-weight: 400; }
-ul { list-style: none; }
-
-/* pill buttons */
-.pill {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 18.8rem; height: 2.7rem; border-radius: 99rem;
-  font-family: var(--hand); font-size: 1.8rem; line-height: 1; letter-spacing: 0.1rem; white-space: nowrap;
-  color: #fff; background: var(--c); transition: background-color 0.15s, color 0.15s, border-color 0.15s;
-}
-.pill--pink { --c: var(--pink); } .pill--pink:hover { background: color-mix(in srgb, var(--blue) 80%, transparent); }
-.pill--blue { --c: var(--blue); } .pill--green { --c: var(--green); }
-.pill--blue:hover, .pill--green:hover { background: color-mix(in srgb, var(--pink) 80%, transparent); }
-.pill--outline { width: 21.6rem; background: var(--blush); color: var(--pink); border: 0.2rem solid var(--green); }
-.pill--outline:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
-
-/* hero */
-.hero { position: relative; height: 50rem; }
-.hello {
-  position: absolute; left: 20rem; top: 17.1rem; width: 62.4rem;
-  display: flex; justify-content: center; align-items: flex-start;
-  font-family: var(--loud); font-size: 10rem; line-height: 9rem; letter-spacing: 0.1rem; white-space: nowrap;
-}
-.hello :deep(.hello__photo) { flex: none; width: 14rem; margin: 0 2.2rem 0 0.4rem; }
-.jump a { font-size: 1.5rem; line-height: 1.3rem; letter-spacing: 0.4rem; text-decoration: underline; text-decoration-thickness: 0.1rem; text-underline-offset: 0.35rem; }
-.jump__web { position: absolute; left: 20rem; top: 29.5rem; text-decoration-color: var(--pink) !important; }
-.jump__art { position: absolute; right: 20rem; top: 29.5rem; text-decoration-color: var(--green) !important; }
-.jump a:hover { color: var(--pink); }
-.jump .ghost {
-  position: absolute; left: 60.2rem; top: 29.5rem; width: 7.4rem; text-decoration: none;
-  animation: ghost-in 0.5s ease-out 0.7s both, ghost-loop 5s ease-in-out 1.2s infinite;
-}
-.ghost__label {
-  position: absolute; left: 50%; top: 100%; translate: -50% 0.2rem; white-space: nowrap;
-  font-family: var(--loud); font-size: 1.3rem; letter-spacing: 0.05rem; color: var(--ink);
-  opacity: 0; transition: opacity 0.2s;
-}
-.ghost:hover .ghost__label, .ghost:focus-visible .ghost__label { opacity: 1; }
-@keyframes ghost-in { from { transform: translateY(0) rotate(0deg); opacity: 0; } to { transform: translateY(-1.1rem) rotate(1deg); opacity: 1; } }
-@keyframes ghost-loop {
-  0%, 100% { transform: translateY(-1.1rem) rotate(1deg); }
-  35% { transform: translateY(0.3rem) rotate(-1deg); }
-  55% { transform: translateY(-0.8rem) rotate(0.5deg); }
-  65% { transform: translateY(-0.7rem) rotate(4deg) scale(1.12); }
-  68% { transform: translateY(-0.9rem) rotate(-5deg) scale(1.12); }
-  71% { transform: translateY(-0.5rem) rotate(5deg) scale(1.12); }
-  74% { transform: translateY(-0.9rem) rotate(-4deg) scale(1.12); }
-  77% { transform: translateY(-0.6rem) rotate(3deg) scale(1.06); }
-  80% { transform: translateY(-0.7rem) rotate(0deg) scale(1); }
-  92% { transform: translateY(-1.02rem) rotate(0.8deg); }
-}
-
-/* about */
-.about { position: relative; height: 53rem; }
-.about :deep(.sticker) { position: absolute; }
-.about :deep(.sticker--left) { left: 7.2rem; top: 6.3rem; width: 7.1rem; rotate: -9deg; }
-.about :deep(.sticker--right) { left: 88.7rem; top: 22.1rem; width: 7.4rem; rotate: 10deg; }
-.bio { position: absolute; left: 20rem; top: 14.1rem; width: 64.3rem; text-align: center; font-size: 1.8rem; line-height: 1.8rem; letter-spacing: 0.7rem; }
-.bio__line { display: block; white-space: nowrap; }
-.hl { color: #fff; background: var(--c); padding: 0 0 0 0.5rem; margin-left: -0.3rem; }
-.hl--0 { --c: var(--pink); } .hl--1 { --c: var(--green); } .hl--2 { --c: var(--blue); }
-.cta { position: absolute; left: 41.8rem; top: 30.9rem; }
-
-/* section headings */
-.title { position: absolute; width: 34.6rem; }
-.title h2 { font-family: var(--loud); font-size: 10rem; line-height: 9rem; letter-spacing: 0.1rem; text-align: center; white-space: nowrap; }
-.title :deep(.title__star) { position: absolute; width: 5.6rem; rotate: -6deg; }
-.title--web { left: 15rem; top: 7.6rem; } .title--web :deep(.title__star) { left: 27.1rem; top: -2.8rem; }
-.title--art { left: 33.9rem; top: 11.3rem; } .title--art :deep(.title__star) { left: 21.2rem; top: -3rem; }
-
-/* web design */
-.web { position: relative; height: 116.2rem; scroll-margin-top: 0; }
-.web__intro { position: absolute; left: 52.7rem; top: 6.2rem; width: 40rem; font-size: 1.4rem; line-height: 1.1rem; letter-spacing: 0.25rem; }
-.web__intro :deep(p + p) { margin-top: 1rem; }
-.web__intro :deep(.accent) { font-family: var(--loud); font-size: 1.6rem; letter-spacing: 0.1rem; color: #000; }
-.strip { position: absolute; left: 0; width: 100%; font-size: 1.6rem; line-height: 2.2rem; letter-spacing: 0.5rem; color: #000; }
-.strip--labels { top: 22.4rem; } .strip--artists { top: 109.9rem; }
-.grid { position: absolute; left: 3.6rem; top: 30.3rem; display: grid; grid-template-columns: repeat(3, 30.9rem); column-gap: 1rem; row-gap: 1.9rem; }
-.card { text-align: center; }
-.card__shot { display: block; aspect-ratio: 309 / 184; overflow: hidden; }
-.card__shot :deep(img) { height: 100%; object-fit: cover; transition: transform 0.4s var(--ease); }
-a.card__shot:hover :deep(img) { transform: scale(1.03); }
-.card__title { margin-top: 1.1rem; font-family: var(--loud); font-size: 1.8rem; line-height: 2.4rem; letter-spacing: 0.1rem; }
-.card__role { font-size: 1.2rem; line-height: 1.8rem; letter-spacing: 0.1rem; color: var(--pink); }
-
-/* digital art */
-.art { position: relative; padding-top: 29.7rem; }
-.work { position: relative; height: calc(var(--h) * 0.1rem); }
-.work + .work { margin-top: calc(var(--gap) * 0.1rem); }
-.collage {
-  --u: 0.1rem;
-  position: absolute; left: calc(var(--bx) * var(--u)); top: calc(var(--by) * var(--u));
-  width: calc(var(--bw) * var(--u)); height: calc(var(--bh) * var(--u));
-}
-.collage__item {
-  position: absolute; left: calc((var(--x) - var(--bx)) * var(--u)); top: calc((var(--y) - var(--by)) * var(--u));
-  width: calc(var(--w) * var(--u)); padding: 0; border: 0; background: none; cursor: zoom-in;
-  transition: transform 0.25s var(--ease);
-}
-.collage__item:hover { transform: scale(1.03) rotate(-0.6deg); }
-.collage__item--shadow { filter: drop-shadow(0.8rem 0.1rem 0.4rem rgb(0 0 0 / 0.06)); }
-.work__text { position: absolute; left: calc(var(--tx) * 0.1rem); top: calc(var(--ty) * 0.1rem); width: calc(var(--tw) * 0.1rem); text-align: var(--ta); }
-.work__text h3 { font-family: var(--loud); font-size: 4rem; line-height: 4rem; letter-spacing: 0.1rem; white-space: nowrap; }
-.work__text p { margin-top: 0.6rem; font-size: 2rem; line-height: 2.4rem; letter-spacing: 0.1rem; color: var(--pink); }
-.work__text .pill { margin-top: 2.9rem; }
-
-/* footer */
-.outro { position: relative; padding-top: 14.6rem; text-align: center; }
-.outro :deep(.outro__logo) { width: 32.2rem; margin: 0 auto; }
-.outro__buttons { position: relative; z-index: 1; display: flex; justify-content: center; gap: 2rem; margin-top: 3.9rem; }
-.outro__band { height: 14rem; margin: -1.8rem calc((100vw - 100%) / -2) 0; background: var(--blush); }
-
-@media (max-width: 760px) {
-  .pill { width: 13.8rem; height: 2.6rem; font-size: 1.4rem; letter-spacing: 0.05rem; }
-  .pill--outline { width: 13.8rem; }
-
-  .hero { height: auto; padding: 6rem 1.6rem 0; }
-  .hello { position: static; width: auto; flex-wrap: wrap; font-size: 5.6rem; line-height: 5.2rem; }
-  .hello :deep(.hello__photo) { width: 8.4rem; margin: 0 0 0 0.6rem; }
-  .hello > span:last-child { flex-basis: 100%; text-align: center; margin-top: -1.2rem; }
-  .jump { display: flex; align-items: flex-start; justify-content: space-between; margin-top: 3rem; padding: 0 1rem; }
-  .jump a, .jump .ghost { position: relative; left: auto; right: auto; top: auto; }
-  .jump a { font-size: 1.4rem; letter-spacing: 0.25rem; }
-  .jump .ghost { width: 5.6rem; margin-top: -1rem; }
-  .ghost__label { opacity: 1; font-size: 1.1rem; }
-
-  .about { height: auto; padding: 11rem 2rem 4rem; text-align: center; }
-  .about :deep(.sticker--left) { left: 2.4rem; top: 1.6rem; width: 3.6rem; }
-  .about :deep(.sticker--right) { left: auto; right: 2.6rem; top: 4rem; width: 4.2rem; }
-  .bio { position: static; width: auto; font-size: 1.5rem; line-height: 2.1rem; letter-spacing: 0.22rem; }
-  .bio__line { display: inline; white-space: normal; }
-  .hl { padding: 0.1rem 0.2rem 0.1rem 0.4rem; margin: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .cta { position: static; margin-top: 2.6rem; }
-
-  .title { position: relative; left: auto; top: auto; width: auto; }
-  .title h2 { font-size: 5.6rem; line-height: 5.6rem; }
-  .title--web :deep(.title__star), .title--art :deep(.title__star) { left: auto; right: 6.4rem; top: -2.4rem; width: 3.6rem; }
-
-  .web { height: auto; padding-top: 5rem; }
-  .web__intro { position: static; width: auto; margin-top: 1.6rem; padding: 0 2rem; text-align: center; font-size: 1.3rem; line-height: 1.5rem; letter-spacing: 0.15rem; }
-  .web__intro :deep(.accent) { font-size: 1.5rem; }
-  .strip { position: static; margin: 2rem 0; font-size: 1.4rem; letter-spacing: 0.35rem; }
-  .grid { position: static; grid-template-columns: 26rem; justify-content: center; row-gap: 2.4rem; }
-  .card__shot { aspect-ratio: 309 / 184; }
-  .card__title { font-size: 1.7rem; }
-  .card__role { font-size: 1.25rem; }
-
-  .art { padding-top: 5rem; }
-  .work { height: auto; margin-top: 4rem; }
-  .work + .work { margin-top: 5rem; }
-  .collage { --u: calc(26rem / var(--bw)); position: relative; left: auto; top: auto; margin: 0 auto; width: 26rem; height: calc(26rem * var(--bh) / var(--bw)); }
-  .work__text { position: static; width: auto; margin-top: 2.4rem; padding: 0 1.6rem; text-align: center; }
-  .work__text h3 { font-size: 2.6rem; line-height: 2.8rem; white-space: normal; }
-  .work__text p { font-size: 1.6rem; line-height: 1.9rem; }
-  .work__text .pill { margin-top: 1.6rem; }
-
-  .outro { padding-top: 7rem; }
-  .outro :deep(.outro__logo) { width: 22rem; }
-  .outro__buttons { flex-wrap: wrap; gap: 1rem; margin-top: 3rem; padding: 0 1.6rem; }
-  .outro__band { height: 7rem; margin-top: -1.4rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .jump .ghost { animation: none; transform: translateY(-1.1rem) rotate(1deg); }
-}
-</style>

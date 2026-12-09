@@ -12,28 +12,17 @@ async function play() {
 </script>
 
 <template>
-  <div class="reel">
+  <div class="aspect-9/16 overflow-hidden bg-black">
     <video
-      v-if="playing && reel.video" ref="video" :src="reel.video.src"
+      v-if="playing && reel.video" ref="video" class="size-full object-cover" :src="reel.video.src"
       controls playsinline preload="auto" :aria-label="reel.title"
     />
-    <button v-else type="button" class="reel__poster" :aria-label="`play ${reel.title}`" :disabled="!reel.video" @click="play">
-      <Pic :image="reel.poster" :dw="146" :pw="135" alt="" />
-      <span v-if="reel.video" class="reel__play" aria-hidden="true" />
+    <button v-else type="button" class="group relative block size-full cursor-pointer" :aria-label="`play ${reel.title}`" :disabled="!reel.video" @click="play">
+      <Pic class="size-full object-cover" :image="reel.poster" :dw="146" :pw="135" alt="" />
+      <span
+        v-if="reel.video" aria-hidden="true"
+        class="absolute top-1/2 left-1/2 size-22 -translate-1/2 bg-ink transition-[scale] [clip-path:polygon(15%_5%,95%_50%,15%_95%)] group-hover:scale-120 group-hover:bg-red"
+      />
     </button>
   </div>
 </template>
-
-<style scoped>
-.reel { aspect-ratio: 9 / 16; background: #000; overflow: hidden; }
-.reel video, .reel__poster { width: 100%; height: 100%; }
-.reel video { object-fit: cover; }
-.reel__poster { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; }
-.reel__poster :deep(img) { width: 100%; height: 100%; object-fit: cover; }
-.reel__play {
-  position: absolute; left: 50%; top: 50%; width: 2.2rem; height: 2.2rem; translate: -50% -50%;
-  background: var(--ink); clip-path: polygon(15% 5%, 95% 50%, 15% 95%);
-  transition: scale 0.15s;
-}
-.reel__poster:hover .reel__play { scale: 1.2; background: var(--red); }
-</style>

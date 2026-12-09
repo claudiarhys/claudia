@@ -3,7 +3,7 @@
 A fast rebuild of claudiarhys.com: a static Nuxt site, with EmDash as the editing back end.
 
 ```
-web/            Nuxt 4 front end, built to plain static files (nuxt generate)
+web/            Nuxt 4 front end styled with Tailwind, built to plain static files (nuxt generate)
 cms/            EmDash CMS (Astro on Cloudflare Workers + D1 + R2), admin at /_emdash/admin
 content/        content.json: snapshot of all text and layout values taken from the old site
 source-assets/  web-ready/ (cropped image masters), video/ (reels); original/ is kept out of git
@@ -44,6 +44,17 @@ node --env-file=../cms/.env.migration import-to-emdash.mjs
 cd web                                       # build from the CMS
 EMDASH_URL=http://localhost:4321 EMDASH_TOKEN=<read token> pnpm generate
 ```
+
+## Styling
+
+The front end is styled with Tailwind CSS 4; the theme lives in `web/app/assets/css/main.css`
+and there is no `tailwind.config`. Two things differ from a stock Tailwind setup:
+
+- A number in a class is a pixel on the original 1024-wide design canvas, which scales with the
+  window: `top-24 left-138 w-746` is 24px down, 138px in, 746px wide. Font sizes are in rem, where
+  1rem is 10 canvas pixels (`text-[1.1rem]` is 11px on the canvas).
+- Classes are written for the desktop canvas and overridden with `phone:` for the 320-wide phone
+  canvas (windows up to 760px); `desk:` marks the few things that only apply above that.
 
 ## Editing
 

@@ -11,16 +11,11 @@ const bare = computed(() => route.path.startsWith('/portfolio'))
 </script>
 
 <template>
-  <div class="shell">
+  <!-- the page (main) fills the window so the phone footer (not fixed there) still sits at the bottom -->
+  <div class="relative flex min-h-dvh flex-col [&>main]:shrink-0 [&>main]:grow">
     <!-- v-show, not v-if: the page transition needs its neighbours to stay in the DOM -->
     <SiteNav v-show="!bare" />
     <NuxtPage />
     <SiteFooter v-show="!bare" :site="site" />
   </div>
 </template>
-
-<style>
-.shell { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-/* the page fills the window so the phone footer (not fixed there) still sits at the bottom */
-.shell > main { flex: 1 0 auto; }
-</style>

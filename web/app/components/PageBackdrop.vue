@@ -4,12 +4,7 @@ defineProps<{ image?: { src: string, width: number, height: number } | null, opa
 </script>
 
 <template>
-  <div v-if="image" class="backdrop" aria-hidden="true" :style="{ opacity: opacity ?? 1 }">
-    <Pic :image="image" :dw="1024" full alt="" />
+  <div v-if="image" class="pointer-events-none fixed inset-0 z-0" aria-hidden="true" :style="{ opacity: opacity ?? 1 }">
+    <Pic class="size-full object-cover" :image="image" :dw="1024" full alt="" />
   </div>
 </template>
-
-<style scoped>
-.backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.backdrop :deep(img) { width: 100%; height: 100%; object-fit: cover; }
-</style>

@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import tailwindcss from '@tailwindcss/vite'
 
 // Content comes from EmDash at build time when EMDASH_URL is set, otherwise from the
 // snapshot in ../content/content.json. Either way the output is plain static files.
@@ -13,6 +14,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@nuxt/image', '@nuxt/fonts'],
   css: ['~/assets/css/main.css'],
+  vite: { plugins: [tailwindcss()] },
 
   app: {
     head: {
@@ -52,6 +54,9 @@ export default defineNuxtConfig({
 
   fonts: {
     defaults: { subsets: ['latin', 'latin-ext'] },
+    // Leave the --font-* theme variables in main.css as written: no size-adjusted fallback faces,
+    // so the few glyphs the web fonts lack keep rendering in plain Georgia, as they always have.
+    processCSSVariables: false,
     families: [
       { name: 'Astloch', provider: 'google', weights: [400, 700], global: true },
       { name: 'Tagesschrift', provider: 'google', weights: [400], global: true },

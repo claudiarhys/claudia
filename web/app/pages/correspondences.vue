@@ -8,6 +8,13 @@ const pieces = computed(() => [
   { ...page.ghost, kind: 'ghost' },
 ])
 
+// On the phone canvas the pieces that stay are placed by hand: the second and third photos and
+// the ghost. The `!` lets these win over the positions from the CMS, which are inline styles.
+const phonePlace: Record<string, string> = {
+  photo: 'phone:nth-2:top-322! phone:nth-2:left-175! phone:nth-2:w-135! phone:nth-3:top-404! phone:nth-3:left-196! phone:nth-3:w-133!',
+  ghost: 'phone:top-508! phone:left-203! phone:w-47!',
+}
+
 // The cut-outs can be picked up and moved around, like on the original.
 const offsets = reactive<Record<number, { x: number, y: number, z: number }>>({})
 let top = 20
@@ -26,28 +33,31 @@ function drag(i: number, e: PointerEvent) {
 </script>
 
 <template>
-  <main class="contact">
+  <main class="relative min-h-dvh overflow-hidden pb-48 phone:min-h-0 phone:pb-30">
     <PageBackdrop :image="page.background" :opacity="page.background_opacity" />
-    <div class="canvas">
-      <h1 class="contact__heading enter-zoom" style="--d: 0.05s"><Pic :image="page.heading" :dw="746" :pw="280" eager /></h1>
+    <div class="canvas z-1 h-565 phone:h-590">
+      <h1 class="pointer-events-none absolute top-71 left-138 w-746 animation-delay-50 motion-safe:animate-zoom-in phone:top-79 phone:left-20 phone:w-280">
+        <Pic class="w-full" :image="page.heading" :dw="746" :pw="280" eager />
+      </h1>
 
-      <div class="contact__text enter" style="--d: 0.2s">
-        <h2 class="contact__title">{{ page.title }}</h2>
+      <div class="absolute top-166 left-139 z-5 w-300 text-[1rem] leading-13 tracking-normal animation-delay-200 motion-safe:animate-rise phone:top-152 phone:left-21 phone:w-270">
+        <h2 class="mb-26 text-[1.8rem] leading-13 whitespace-nowrap">{{ page.title }}</h2>
         <RichText :blocks="page.email_intro" />
-        <a class="btn" :href="`mailto:${site.email}`">{{ page.email_label }}</a>
+        <a class="btn mt-18 mb-16" :href="`mailto:${site.email}`">{{ page.email_label }}</a>
         <RichText :blocks="page.follow_intro" />
-        <a v-if="social('instagram')" class="dot" :href="social('instagram').url" target="_blank" rel="noopener" aria-label="instagram">{{ social('instagram').short }}</a>
+        <a v-if="social('instagram')" class="dot mt-13 mb-14" :href="social('instagram').url" target="_blank" rel="noopener" aria-label="instagram">{{ social('instagram').short }}</a>
         <RichText :blocks="page.elsewhere_intro" />
-        <p class="contact__dots">
+        <p class="mt-13 mb-14 flex gap-12">
           <a v-if="social('substack')" class="dot" :href="social('substack').url" target="_blank" rel="noopener" aria-label="substack">{{ social('substack').short }}</a>
           <a v-if="social('tumblr')" class="dot" :href="social('tumblr').url" target="_blank" rel="noopener" aria-label="tumblr">{{ social('tumblr').short }}</a>
         </p>
-        <p class="contact__foot accent">{{ page.footnote }}</p>
+        <p class="text-[0.8rem] text-red">{{ page.footnote }}</p>
       </div>
 
-      <div class="contact__pile enter" style="--d: 0.3s" aria-hidden="true">
+      <div class="absolute inset-0 animation-delay-300 motion-safe:animate-rise" aria-hidden="true">
         <div
-          v-for="(p, i) in pieces" :key="i" class="piece" :class="{ 'piece--phone-hidden': p.phone_hidden, [`piece--${p.kind}`]: true }"
+          v-for="(p, i) in pieces" :key="i"
+          class="absolute rotate-(--r) cursor-grab touch-none select-none active:cursor-grabbing" :class="[phonePlace[p.kind], p.phone_hidden && 'phone:hidden']"
           :style="{
             'left': `${p.x / 10}rem`, 'top': `${p.y / 10}rem`, 'width': `${p.w / 10}rem`,
             '--r': `${p.rotate || 0}deg`, 'z-index': offsets[i]?.z || p.z - 300,
@@ -55,41 +65,10 @@ function drag(i: number, e: PointerEvent) {
           }"
           @pointerdown.prevent="drag(i, $event)"
         >
-          <Pic v-if="p.silhouette" class="piece__back" :image="p.silhouette" :dw="p.w" alt="" />
-          <Pic class="piece__front" :image="p.image" :dw="p.w" alt="" :style="{ opacity: p.silhouette ? p.opacity : 1 }" />
+          <Pic v-if="p.silhouette" class="absolute inset-0 h-full w-full" :image="p.silhouette" :dw="p.w" alt="" />
+          <Pic class="relative w-full" :image="p.image" :dw="p.w" alt="" :style="{ opacity: p.silhouette ? p.opacity : 1 }" />
         </div>
       </div>
     </div>
   </main>
 </template>
-
-<style scoped>
-.contact { position: relative; min-height: 100vh; min-height: 100dvh; padding-bottom: 4.8rem; overflow: hidden; }
-.canvas { z-index: 1; height: 56.5rem; }
-:deep(img) { width: 100%; }
-
-.contact__heading { position: absolute; left: 13.8rem; top: 7.1rem; width: 74.6rem; pointer-events: none; }
-.contact__text { position: absolute; left: 13.9rem; top: 16.6rem; width: 30rem; z-index: 5; font-size: 1rem; line-height: 1.3rem; letter-spacing: 0; }
-.contact__title { font-size: 1.8rem; line-height: 1.3rem; margin-bottom: 2.6rem; white-space: nowrap; }
-.contact__text .btn { margin: 1.8rem 0 1.6rem; }
-.contact__text > .dot { margin: 1.3rem 0 1.4rem; }
-.contact__dots { display: flex; gap: 1.2rem; margin: 1.3rem 0 1.4rem; }
-.contact__foot { font-size: 0.8rem; }
-
-.contact__pile { position: absolute; inset: 0; }
-.piece { position: absolute; rotate: var(--r); cursor: grab; touch-action: none; user-select: none; }
-.piece:active { cursor: grabbing; }
-.piece__back { position: absolute; inset: 0; height: 100%; }
-.piece__front { position: relative; }
-
-@media (max-width: 760px) {
-  .contact { min-height: 0; padding-bottom: 3rem; }
-  .canvas { height: 59rem; }
-  .contact__heading { left: 2rem; top: 7.9rem; width: 28rem; }
-  .contact__text { left: 2.1rem; top: 15.2rem; width: 27rem; }
-  .piece--phone-hidden { display: none; }
-  .piece--photo:nth-child(2) { left: 17.5rem !important; top: 32.2rem !important; width: 13.5rem !important; }
-  .piece--photo:nth-child(3) { left: 19.6rem !important; top: 40.4rem !important; width: 13.3rem !important; }
-  .piece--ghost { left: 20.3rem !important; top: 50.8rem !important; width: 4.7rem !important; }
-}
-</style>

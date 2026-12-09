@@ -33,24 +33,14 @@ const hover = (on: boolean, e: PointerEvent) => {
 
 <template>
   <div
-    class="marquee"
+    class="cursor-grab touch-pan-y overflow-hidden py-10 select-none active:cursor-grabbing"
     @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up"
     @pointerenter="hover(true, $event)" @pointerleave="hover(false, $event)"
   >
-    <div ref="track" class="marquee__track" :style="{ animationDuration: `${seconds}s` }">
-      <span v-for="n in 2" :key="n" :aria-hidden="n === 2 ? 'true' : undefined">
-        <strong v-if="label">{{ label }} </strong><template v-for="item in items" :key="item">{{ item }} | </template>
+    <div ref="track" class="flex w-max whitespace-nowrap will-change-transform motion-safe:animate-marquee" :style="{ animationDuration: `${seconds}s` }">
+      <span v-for="n in 2" :key="n" class="flex-none whitespace-pre" :aria-hidden="n === 2 ? 'true' : undefined">
+        <strong v-if="label" class="font-normal text-blue">{{ label }} </strong><template v-for="item in items" :key="item">{{ item }} | </template>
       </span>
     </div>
   </div>
 </template>
-
-<style scoped>
-.marquee { overflow: hidden; padding: 1rem 0; cursor: grab; user-select: none; touch-action: pan-y; }
-.marquee:active { cursor: grabbing; }
-.marquee__track { display: flex; width: max-content; white-space: nowrap; animation: marquee linear infinite; will-change: transform; }
-.marquee__track span { flex: none; white-space: pre; }
-.marquee__track strong { font-weight: 400; color: var(--blue); }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
-</style>

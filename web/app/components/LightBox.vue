@@ -20,38 +20,24 @@ function onKey(e: KeyboardEvent) {
   if (e.key === 'ArrowRight') step(1)
   if (e.key === 'ArrowLeft') step(-1)
 }
+
+// The viewer is sized in real pixels, not canvas units: it covers the window whatever the page scale.
+const button = 'absolute grid size-[44px] cursor-pointer place-items-center rounded-full border border-red bg-ink font-[family-name:Georgia,serif] text-[24px] leading-none font-normal tracking-normal text-cream transition-colors hover:bg-cream hover:text-ink'
 </script>
 
 <template>
-  <dialog ref="dialog" class="lb" aria-label="image viewer" @close="index = null" @keydown="onKey" @click.self="index = null">
+  <dialog
+    ref="dialog" class="h-dvh max-h-none w-screen max-w-none bg-[rgb(20_21_24/0.9)] text-cream backdrop:bg-black/50"
+    aria-label="image viewer" @close="index = null" @keydown="onKey" @click.self="index = null"
+  >
     <template v-if="current">
-      <figure class="lb__fig" @click.self="index = null">
-        <Pic :key="current.src" :image="current" :dw="1024" full />
+      <figure class="grid size-full cursor-zoom-out place-items-center px-[9vw] py-[4vh]" @click.self="index = null">
+        <Pic :key="current.src" class="h-auto max-h-[92vh] w-auto max-w-full animate-appear cursor-default object-contain" :image="current" :dw="1024" full />
       </figure>
-      <button type="button" class="lb__btn lb__prev" aria-label="previous image" @click="step(-1)">‹</button>
-      <button type="button" class="lb__btn lb__next" aria-label="next image" @click="step(1)">›</button>
-      <button type="button" class="lb__btn lb__close" aria-label="close" @click="index = null">×</button>
-      <p class="lb__count" aria-live="polite">{{ (index ?? 0) + 1 }} / {{ images.length }}</p>
+      <button type="button" :class="[button, 'top-1/2 left-[2vw] -translate-y-1/2']" aria-label="previous image" @click="step(-1)">‹</button>
+      <button type="button" :class="[button, 'top-1/2 right-[2vw] -translate-y-1/2']" aria-label="next image" @click="step(1)">›</button>
+      <button type="button" :class="[button, 'top-[2vh] right-[2vw]']" aria-label="close" @click="index = null">×</button>
+      <p class="pointer-events-none absolute inset-x-0 bottom-[1.5vh] text-center font-display text-[13px] leading-none font-bold tracking-[0.3em]" aria-live="polite">{{ (index ?? 0) + 1 }} / {{ images.length }}</p>
     </template>
   </dialog>
 </template>
-
-<style scoped>
-.lb {
-  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
-  background: rgba(20, 21, 24, 0.9); color: var(--cream);
-}
-.lb::backdrop { background: rgba(0, 0, 0, 0.5); }
-.lb__fig { margin: 0; width: 100%; height: 100%; display: grid; place-items: center; padding: 4vh 9vw; cursor: zoom-out; }
-.lb__fig :deep(img) { max-width: 100%; max-height: 92vh; width: auto; height: auto; object-fit: contain; cursor: default; animation: rise 0.2s both; }
-.lb__btn {
-  position: absolute; width: 44px; height: 44px; display: grid; place-items: center;
-  border: 1px solid var(--red); border-radius: 50%; background: var(--ink); color: var(--cream);
-  font: 400 24px/1 Georgia, serif; cursor: pointer; transition: background-color 0.15s, color 0.15s;
-}
-.lb__btn:hover { background: var(--cream); color: var(--ink); }
-.lb__prev { left: 2vw; top: 50%; translate: 0 -50%; }
-.lb__next { right: 2vw; top: 50%; translate: 0 -50%; }
-.lb__close { right: 2vw; top: 2vh; }
-.lb__count { position: absolute; left: 0; right: 0; bottom: 1.5vh; text-align: center; font: 700 13px/1 var(--display); letter-spacing: 0.3em; pointer-events: none; }
-</style>
