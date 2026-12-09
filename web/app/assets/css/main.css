@@ -147,7 +147,7 @@
 
 /* the canvas every page is laid out on */
 @utility canvas {
-  @apply relative mx-auto w-1024 phone:w-320;
+  @apply relative mx-auto w-full phone:w-320;
 }
 
 @utility btn {

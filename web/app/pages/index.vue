@@ -27,7 +27,7 @@ onMounted(() => { played.value = true })
         >{{ l.label }}</NuxtLink>
       </nav>
       <div
-        class="absolute top-106 left-1 w-1023 opacity-(--o) phone:top-60 phone:-left-3 phone:w-532 phone:max-w-none" :class="intro && 'motion-safe:animate-unveil'"
+        class="absolute top-106 left-1 w-full opacity-(--o) phone:top-60 phone:-left-3 phone:w-532 phone:max-w-none" :class="intro && 'motion-safe:animate-unveil'"
         aria-hidden="true" :style="{ '--o': home.collage_opacity ?? 0.7 }"
       >
         <Pic class="w-full phone:max-w-none" :image="home.collage" :dw="1023" :pw="532" eager alt="" />
