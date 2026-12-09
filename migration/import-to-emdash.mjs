@@ -113,6 +113,8 @@ class ApiError extends Error {
 	}
 }
 
+const RETRY_DELAYS = [3, 10, 20, 40, 60]; // seconds
+
 async function api(method, pathname, { json, form, query } = {}) {
 	const url = new URL(`${BASE_URL}/_emdash/api${pathname}`);
 	for (const [key, value] of Object.entries(query ?? {})) {
@@ -126,13 +128,22 @@ async function api(method, pathname, { json, form, query } = {}) {
 	} else if (form) {
 		body = form; // fetch sets the multipart boundary
 	}
+	// A Worker on the free plan answers 503 (empty body) for a while when requests come in too
+	// fast, so back off and try again instead of failing the entry.
 	let response;
-	try {
-		response = await fetch(url, { method, headers, body });
-	} catch (error) {
-		throw new Error(`${method} ${pathname} failed: ${error.cause?.message ?? error.message}`);
+	let text;
+	for (let attempt = 0; ; attempt++) {
+		try {
+			response = await fetch(url, { method, headers, body });
+		} catch (error) {
+			throw new Error(`${method} ${pathname} failed: ${error.cause?.message ?? error.message}`);
+		}
+		text = await response.text();
+		if (![429, 502, 503, 504].includes(response.status) || attempt >= RETRY_DELAYS.length) break;
+		const wait = Math.max(RETRY_DELAYS[attempt], Number(response.headers.get("retry-after")) || 0);
+		console.log(`  (${method} ${pathname} -> HTTP ${response.status}, retrying in ${wait}s)`);
+		await new Promise((resolve) => setTimeout(resolve, wait * 1000));
 	}
-	const text = await response.text();
 	let parsed;
 	try {
 		parsed = text ? JSON.parse(text) : undefined;
