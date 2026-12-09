@@ -12,7 +12,7 @@ export function usePageSeo(site: any, page: any, path: string) {
   const siteUrl = useRuntimeConfig().public.siteUrl as string
 
   // share image: the page's own lettering on the site's dark background
-  const share = page.heading || page.headline
+  const share = page.heading || page.headline || page.logo
   let ogImage: string | undefined
   if (share?.src) {
     const url = useImage()(share.src, { width: 1200, height: 630, fit: 'contain', background: '2a2c31', format: 'jpeg', quality: 85 })

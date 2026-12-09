@@ -68,5 +68,7 @@ export async function loadContent() {
     personalWorks: many('personal_works'),
     writings: many('writings'),
     reels: many('reels').map(({ hls, ...r }) => r),
+    portfolio: one('page_portfolio'),
+    portfolioArt: many('portfolio_art'),
   }
 }

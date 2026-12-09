@@ -24,6 +24,7 @@ os.makedirs(os.path.join(ROOT, "content"), exist_ok=True)
 Image.MAX_IMAGE_PIXELS = None
 
 _pages = {}
+_masters = {}
 manifest = []
 
 
@@ -83,11 +84,15 @@ def save(name, im, used, note, max_w):
 def pic(name, page, wid, alt="", max_w=None, mult=4, note=""):
     """Crop a picture widget the way Readymag displayed it and save a master."""
     w = W(page, wid)
-    im = Image.open(src_path(w["picture"]["url"]))
     cx, cy, cw, ch = (w.get(k) or 0 for k in ("cropX", "cropY", "cropW", "cropH"))
+    key = (w["picture"]["url"].rsplit("/", 1)[-1], round(cx), round(cy), round(cw), round(ch))
+    if key in _masters:  # same picture, same crop, already written for another page
+        return {**_masters[key], "alt": alt}
+    im = Image.open(src_path(w["picture"]["url"]))
     if cw and ch:
         im = im.crop((round(cx), round(cy), min(im.width, round(cx + cw)), min(im.height, round(cy + ch))))
     out = save(name, im, page, note, max_w or max(600, round(w["w"] * mult)))
+    _masters[key] = dict(out)
     out["alt"] = alt
     return out
 
@@ -195,15 +200,17 @@ add(
 assert collab[0].startswith("my work at 45Press"), collab
 
 projects = [
-    ("beggars-music", "2a8c98", "3857b4"), ("sony-music-latin", "20057b", "975c1e"), ("arista", "5feec9", "10ab04"),
-    ("laufey", "208f16", "24edf1"), ("bruce-springsteen", "643eb6", "4b25cb"), ("bob-dylan", "06fd53", "b116e8"),
-    ("modest-mouse", "008ec9", "0ece54"), ("outkast", "1a1c36", "1a1c3a"), ("celine-dion", "0c65bd", "d70278"),
+    ("beggars-music", "2a8c98", "3857b4", "c258af"), ("sony-music-latin", "20057b", "975c1e", "fac100"), ("arista", "5feec9", "10ab04", "4606d4"),
+    ("laufey", "208f16", "24edf1", "a28ca8"), ("bruce-springsteen", "643eb6", "4b25cb", "8153a5"), ("bob-dylan", "06fd53", "b116e8", "ec3986"),
+    ("modest-mouse", "008ec9", "0ece54", "a3d7a1"), ("outkast", "1a1c36", "1a1c3a", "d8b394"), ("celine-dion", "0c65bd", "d70278", "1421e6"),
 ]
-for n, (slug, img_id, txt_id) in enumerate(projects, 1):
+for n, (slug, img_id, txt_id, folio_id) in enumerate(projects, 1):
     t = lines("archives", txt_id)
+    ft = lines("portfolio", folio_id)
     add(
         "projects", slug,
         title=t[0], role=" ".join(t[1:-1]), link_label=t[-1],
+        portfolio_title=ft[0], portfolio_role=ft[1],
         url=W("archives", img_id).get("clickLink") or link_of("archives", txt_id),
         image=pic(f"project-{slug}", "archives", img_id, f"{t[0]} website", max_w=1200, note="professional work thumbnail"),
         sort=n,
@@ -345,6 +352,78 @@ add(
     background=bg, background_opacity=bg_op,
 )
 assert len(t) == 9, t
+
+# ---------------------------------------------------------------- portfolio (unlinked page)
+# A separate, light-themed page. Collage positions are canvas pixels (the page is 1024 wide),
+# measured from the left edge of the page and the top of the collage's own section.
+P = "portfolio"
+star = pic("portfolio-star", P, "b0618d", "", max_w=512, note="sparkle beside the section headings")
+t = paras(P, "bd1afa").split("\n\n")
+assert len(t) == 3 and t[1].startswith("how cool"), t
+marquee = lambda wid: [clean(x) for x in re.sub(r"<strong>.*?</strong>", "", re.search(r"<span>(.*?)</span>", W(P, wid)["code"], re.S).group(1)).split("|") if clean(x)]
+add(
+    "page_portfolio", "portfolio",
+    seo_title="claudia rhys — portfolio",
+    seo_description="hi, i'm claudia! web design and digital art by claudia rhys, creative director at 45Press",
+    hello_start="hi, i'm", hello_end="claudia!",
+    photo=pic("portfolio-hero-photo", P, "e67bac", "claudia as a kid, sitting down", max_w=700, note="photo inside the hi, i'm claudia! headline"),
+    ghost=pic("portfolio-ghost", P, "3293b7", "a holographic ghost sticker", max_w=452, note="floating ghost that links to the main site"),
+    ghost_label="enter my brain!",
+    sticker_left=pic("portfolio-sticker-kid", P, "0f5632", "", max_w=400, note="small cut-out beside the bio"),
+    sticker_right=pic("portfolio-sticker-alien", P, "5f4fcb", "", max_w=300, note="alien sticker beside the bio"),
+    # one paragraph, eight lines; the highlighted phrases get the coloured bars
+    bio=pt([
+        ["I like to design things that ", ("feel like something.", "em")],
+        "sometimes that’s a website. sometimes it’s a",
+        [("weird little idea", "em"), " that turns into a whole world"],
+        "I like patterns symbols, Weird little",
+        "details people might miss. Currently",
+        ["I serve as ", ("Creative Director at 45Press,", "em")],
+        "where we specialize in bringing the music",
+        "industry’s biggest stories to life.",
+    ]),
+    cta_label=W(P, "186660")["text"],
+    star=star,
+    web_heading_start="web", web_heading_end="design",
+    web_intro=pt(t[0].split("\n"), [(t[1], "em")], t[2].split("\n")),
+    labels="\n".join(marquee("ea9e59")),
+    artists_label="Some Artists I’ve worked with:",
+    artists="\n".join(marquee("a84cab")),
+    art_heading_start="digital", art_heading_end="art",
+    logo=pic("portfolio-logo", P, "9b2f2a", "hi! im claudia", max_w=1300, note="sticker lettering above the footer buttons"),
+    buttons=[
+        {"label": W(P, "69e42d")["text"], "url": W(P, "69e42d")["clickLink"], "color": "pink"},
+        {"label": W(P, "d093b3")["text"], "url": W(P, "d093b3")["clickLink"].replace("http://", "https://www."), "color": "blue"},
+        {"label": W(P, "4b93f6")["text"], "url": W(P, "4b93f6")["clickLink"].replace("http://", "https://"), "color": "green"},
+        {"label": W(P, "d09473")["text"], "url": "/", "color": "outline"},
+    ],
+)
+assert len(C["page_portfolio"][0]["data"]["labels"].split("\n")) == 12, C["page_portfolio"][0]["data"]["labels"]
+
+art = [
+    ("hush-now-creature-vol-1", "8fd3ca", "78742c", 2489, ["46c18b", "c26cd0", "cad526", "5c2758", "59d044", "759606"]),
+    ("hush-now-creature-vol-2", "d92558", "1936c3", 2965, ["5a791d", "ceb0d0", "929e66", "f75959", "f40893", "c26d29"]),
+    ("doodles-stuff-like-that", "b771e6", "d97f1e", 3549, ["75c86e", "59d0d1", "ff820d", "ceb11b", "ff8212", "a14dc9"]),
+]
+prev_bottom = None
+for n, (slug, txt_id, btn_id, oy, img_ids) in enumerate(art, 1):
+    tw, bw = W(P, txt_id), W(P, btn_id)
+    t = lines(P, txt_id)
+    images = []
+    for k, wid in enumerate(img_ids, 1):
+        w = W(P, wid)
+        im = pic(f"portfolio-{slug}-{k}", P, wid, f"{t[0]} ({k})", max_w=1800, note="portfolio collage (opens in lightbox)")
+        images.append({"image": im, "x": round(w["x"]), "y": round(w["y"] - oy), "w": round(w["w"]), "z": w["z"], "shadow": bool(w.get("isShadowEnabled"))})
+    bottom = max(i["y"] + i["w"] * i["image"]["height"] / i["image"]["width"] for i in images)
+    add(
+        "portfolio_art", slug,
+        title=t[0], blurb=t[1], link_label=bw["text"], url=bw["clickLink"],
+        text_align=(tw["blocksMeta"][0]["data"].get("align") or "align-left").replace("align-", ""),
+        text_x=round(tw["x"]), text_y=round(tw["y"] - oy), text_w=round(tw["w"]),
+        gap=0 if prev_bottom is None else round(oy - prev_bottom),  # space above, after the previous collage
+        height=round(bottom), images=images, sort=n,
+    )
+    prev_bottom = oy + round(bottom)
 
 json.dump({"collections": C}, open(os.path.join(ROOT, "content", "content.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 

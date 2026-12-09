@@ -46,8 +46,9 @@ EMDASH_URL=http://localhost:4321 EMDASH_TOKEN=<read token> pnpm generate
 
 ## Editing
 
-Each page is one entry under "Pages" in the admin; projects, personal works, writings and reels
-are lists. In rich text, *italic* means the red accent colour. Publishing an entry triggers a
+Each page is one entry under "Pages" in the admin; projects, personal works, writings, reels and
+the portfolio page's art collages are lists. `/portfolio/` is a separate light-themed page that
+nothing links to; it reuses the project list with its own captions. In rich text, *italic* means the red accent colour. Publishing an entry triggers a
 rebuild of the site (once the rebuild hook is set, see below); the change is live a minute or
 two later. Page layout is fixed in code: the CMS changes words, pictures, links, order and
 list items, not where things sit.
@@ -110,5 +111,4 @@ After the import (otherwise it triggers one build per entry), give the CMS two s
 
 Point `claudiarhys.com` at the Pages project and set the `SITE_URL` variable to
 `https://claudiarhys.com`. The page addresses are unchanged (`/archives/`, `/narratives/`,
-`/manifesto/`, `/correspondences/`). The old site also had an unlinked
-`/portfolio` page that is not part of this rebuild.
+`/manifesto/`, `/correspondences/`, and the unlinked `/portfolio/`).

@@ -26,6 +26,10 @@ html {
   html { font-size: calc(min(100vw, 520px) / 32); }
 }
 
+/* light pages (the portfolio) */
+html.theme-light { background: #fdfdff; color: var(--ink); scrollbar-color: #c9cad3 #fdfdff; }
+html.theme-light body { background: #fdfdff; color: var(--ink); }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {

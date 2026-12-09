@@ -39,7 +39,7 @@ export default defineNuxtConfig({
     // Listed explicitly (with the trailing slash the links use) so each page is rendered once.
     prerender: {
       crawlLinks: false,
-      routes: ['/', '/archives/', '/narratives/', '/manifesto/', '/correspondences/'],
+      routes: ['/', '/archives/', '/narratives/', '/manifesto/', '/correspondences/', '/portfolio/'],
       failOnError: true,
     },
   },
@@ -55,6 +55,9 @@ export default defineNuxtConfig({
     families: [
       { name: 'Astloch', provider: 'google', weights: [400, 700], global: true },
       { name: 'Tagesschrift', provider: 'google', weights: [400], global: true },
+      // the unlinked /portfolio page has its own hand-drawn look
+      { name: 'Sunshiney', provider: 'google', weights: [400], global: true },
+      { name: 'Nanum Pen Script', provider: 'google', weights: [400], global: true },
     ],
   },
 })
