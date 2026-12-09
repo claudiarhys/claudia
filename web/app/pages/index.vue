@@ -19,7 +19,7 @@ onMounted(() => { played.value = true })
 <template>
   <main class="flex min-h-dvh items-center overflow-hidden pb-48 phone:min-h-[calc(100dvh-3rem)] phone:pb-0">
     <div class="canvas h-588 phone:h-440">
-      <nav class="absolute top-24 left-247 z-3 w-527 font-display text-[1.1rem] leading-18 font-bold tracking-[0.265em] text-red phone:hidden" aria-label="main">
+      <nav class="absolute top-24 left-247 z-3 w-full font-display text-[1.1rem] leading-18 font-bold tracking-[0.265em] text-red phone:hidden" aria-label="main">
         <NuxtLink
           v-for="(l, i) in links" :key="l.to" :to="l.to"
           class="absolute top-0 whitespace-nowrap transition-colors hover:text-cream" :class="intro && 'motion-safe:animate-settle'"
