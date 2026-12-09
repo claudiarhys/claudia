@@ -57,7 +57,8 @@ list items, not where things sit.
 ## Deploying
 
 **Current state:** a staging copy of the site is live at https://claudiarhys.pages.dev (Cloudflare
-Pages project `claudiarhys`, hidden from search engines), still built in snapshot mode. The CMS
+Pages project `claudiarhys`, hidden from search engines), built from the CMS by GitHub Actions
+(the `EMDASH_URL` variable and `EMDASH_TOKEN` secret are set; rebuild-on-publish is not). The CMS
 runs as the Worker `claudia-rhys-cms` on its workers.dev address (the `EMDASH_SITE_URL` var in
 `cms/wrangler.jsonc`), using the D1 database `claudia` and the R2 bucket `claudia`.
 claudiarhys.com still points at the old site.
@@ -86,6 +87,9 @@ rewrites `nuxt.config.ts` / `package.json`. Pass `--force` to get a real Pages p
    `media:read`, `media:write`) and a build token (`content:read`, `schema:read`).
 5. `EMDASH_URL=<EMDASH_SITE_URL> EMDASH_TOKEN=<import token> node migration/import-to-emdash.mjs`,
    then revoke the import token.
+
+The CMS needs the Workers Paid plan: on the free plan media uploads and the setup wizard run out
+of CPU time (HTTP 503, "Worker exceeded CPU time limit" in `wrangler tail`).
 
 Moving the CMS to its own address later (for example `cms.claudiarhys.com`): attach the domain to
 the Worker, change `EMDASH_SITE_URL`, redeploy, and register passkeys again on the new address
