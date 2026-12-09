@@ -4,16 +4,21 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		// The address the admin is used from. Passkeys are tied to it: change it (and re-register
+		// passkeys) when the CMS moves to its own domain.
+		"EMDASH_SITE_URL": "https://claudia-rhys-cms.claudia-rhys-web.workers.dev",
+	},
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "claudia-rhys-cms",
+			"database_name": "claudia",
 		},
 	],
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",
-			"bucket_name": "claudia-rhys-media",
+			"bucket_name": "claudia",
 		},
 	],
 	// Co-editing rooms, one Durable Object per entry being edited

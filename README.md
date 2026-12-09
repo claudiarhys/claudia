@@ -57,8 +57,10 @@ list items, not where things sit.
 ## Deploying
 
 **Current state:** a staging copy of the site is live at https://claudiarhys.pages.dev (Cloudflare
-Pages project `claudiarhys`, uploaded directly, built in snapshot mode, hidden from search
-engines). The CMS is not deployed yet and claudiarhys.com still points at the old site.
+Pages project `claudiarhys`, hidden from search engines), still built in snapshot mode. The CMS
+runs as the Worker `claudia-rhys-cms` on its workers.dev address (the `EMDASH_SITE_URL` var in
+`cms/wrangler.jsonc`), using the D1 database `claudia` and the R2 bucket `claudia`.
+claudiarhys.com still points at the old site.
 
 To update staging by hand, with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` set:
 
@@ -73,19 +75,22 @@ rewrites `nuxt.config.ts` / `package.json`. Pass `--force` to get a real Pages p
 
 **CMS** (a Worker, not Pages: EmDash needs D1 and R2)
 
-1. Decide the CMS address first (for example `cms.claudiarhys.com`). Passkey sign-in is tied to
-   the address where setup ran. Set `EMDASH_SITE_URL=https://<cms-host>` as a var in
-   `cms/wrangler.jsonc`.
-2. `cd cms && pnpm install && pnpm wrangler login && pnpm deploy`. The first deploy creates the
-   D1 database and R2 bucket named in `wrangler.jsonc`. R2 has to be enabled on the account.
-3. Attach the custom domain to the Worker, redeploy.
-4. `npx emdash secrets generate`, then `pnpm wrangler secret put EMDASH_ENCRYPTION_KEY`.
-5. Open `https://<cms-host>/_emdash/admin` straight away and finish the setup wizard (the first
-   visitor becomes the admin).
-6. In the admin create two API tokens: an import token (`content:read`, `content:write`,
+1. `cd cms && pnpm install && pnpm run deploy` (with `CLOUDFLARE_API_TOKEN` and
+   `CLOUDFLARE_ACCOUNT_ID` set, or after `pnpm wrangler login`). Wrangler creates the session KV
+   namespace itself; the D1 database and R2 bucket named in `wrangler.jsonc` already exist.
+2. The encryption key is the Worker secret `EMDASH_ENCRYPTION_KEY`. A copy is in the git-ignored
+   `cms/.env.production`; keep it somewhere safe, stored secrets cannot be read without it.
+3. Open `<EMDASH_SITE_URL>/_emdash/admin` and finish the setup wizard. Until that is done the
+   first visitor becomes the admin.
+4. In the admin create two API tokens: an import token (`content:read`, `content:write`,
    `media:read`, `media:write`) and a build token (`content:read`, `schema:read`).
-7. `EMDASH_URL=https://<cms-host> EMDASH_TOKEN=<import token> node migration/import-to-emdash.mjs`,
+5. `EMDASH_URL=<EMDASH_SITE_URL> EMDASH_TOKEN=<import token> node migration/import-to-emdash.mjs`,
    then revoke the import token.
+
+Moving the CMS to its own address later (for example `cms.claudiarhys.com`): attach the domain to
+the Worker, change `EMDASH_SITE_URL`, redeploy, and register passkeys again on the new address
+(passkeys are tied to the address they were created on). Update the `EMDASH_URL` variable in the
+repository as well.
 
 **Site** (Cloudflare Pages, deployed by GitHub Actions)
 
