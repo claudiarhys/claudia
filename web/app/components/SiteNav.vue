@@ -15,8 +15,8 @@ const current = 'underline decoration-dotted decoration-[0.1rem]'
 </script>
 
 <template>
-  <!-- on the home page the nav sits inside the centred composition (see pages/index.vue), except on the phone -->
-  <header class="pointer-events-none absolute inset-x-0 top-0 z-30" :class="isHome && 'hidden phone:block'">
+  <!-- on the home page the nav is part of the composition instead (see pages/index.vue) -->
+  <header class="pointer-events-none absolute inset-x-0 top-0 z-30" :class="isHome && 'hidden'">
     <nav class="canvas h-0 phone:flex phone:h-auto phone:flex-wrap phone:justify-between phone:px-12 phone:pt-16" aria-label="main">
       <NuxtLink
         to="/" :aria-current="isHome ? 'page' : undefined"

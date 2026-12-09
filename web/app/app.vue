@@ -11,7 +11,7 @@ const bare = computed(() => route.path.startsWith('/portfolio'))
 </script>
 
 <template>
-  <!-- the page (main) fills the window so the phone footer (not fixed there) still sits at the bottom -->
+  <!-- the page (main) fills the window, so the footer sits at the bottom of a short page and at the end of a long one -->
   <div class="relative flex min-h-dvh flex-col [&>main]:shrink-0 [&>main]:grow">
     <!-- v-show, not v-if: the page transition needs its neighbours to stay in the DOM -->
     <SiteNav v-show="!bare" />
