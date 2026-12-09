@@ -58,7 +58,8 @@ list items, not where things sit.
 
 **Current state:** a staging copy of the site is live at https://claudiarhys.pages.dev (Cloudflare
 Pages project `claudiarhys`, hidden from search engines), built from the CMS by GitHub Actions
-(the `EMDASH_URL` variable and `EMDASH_TOKEN` secret are set; rebuild-on-publish is not). The CMS
+(the `EMDASH_URL` variable and `EMDASH_TOKEN` secret are set, and the CMS has the
+`DEPLOY_HOOK_URL` / `DEPLOY_HOOK_TOKEN` secrets, so publishing starts a rebuild). The CMS
 runs as the Worker `claudia-rhys-cms` on its workers.dev address (the `EMDASH_SITE_URL` var in
 `cms/wrangler.jsonc`), using the D1 database `claudia` and the R2 bucket `claudia`.
 claudiarhys.com still points at the old site.
