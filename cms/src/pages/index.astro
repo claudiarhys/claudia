@@ -1,0 +1,22 @@
+---
+// This EmDash project is headless: it only serves the admin UI and the REST
+// API. The public site is a separate statically generated Nuxt app.
+export const prerender = false;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>claudia rhys — content</title>
+	</head>
+	<body>
+		<main>
+			<h1>claudia rhys — content</h1>
+			<p>This address only hosts the content editor.</p>
+			<p><a href="/_emdash/admin">Open the editor</a></p>
+		</main>
+	</body>
+</html>

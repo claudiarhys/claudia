@@ -1,0 +1,937 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "claudia rhys",
+		"description": "Headless content model for claudiarhys.com (schema only; content is loaded by migration/import-to-emdash.mjs)"
+	},
+	"settings": {
+		"title": "claudia rhys",
+		"tagline": "i craft narrative experiences"
+	},
+	"collections": [
+		{
+			"slug": "site",
+			"label": "Site Settings",
+			"labelSingular": "Site Settings",
+			"description": "Single entry. Site-wide title, footer, social links and icons.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"group": "Pages",
+			"sortOrder": 10,
+			"admin": {
+				"quickCreate": false
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Site title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "description",
+					"label": "Default search engine description",
+					"type": "text",
+					"options": {
+						"rows": 2
+					}
+				},
+				{
+					"slug": "email",
+					"label": "Contact email address",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "footer_left",
+					"label": "Footer text - left",
+					"type": "string"
+				},
+				{
+					"slug": "footer_center",
+					"label": "Footer text - center",
+					"type": "string"
+				},
+				{
+					"slug": "footer_right",
+					"label": "Footer text - right",
+					"type": "string"
+				},
+				{
+					"slug": "socials",
+					"label": "Social links",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Name (e.g. instagram)",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "short",
+								"label": "Short name (e.g. insta)",
+								"type": "string"
+							},
+							{
+								"slug": "url",
+								"label": "Link",
+								"type": "url",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "glyph",
+					"label": "Dagger glyph (decorative divider)",
+					"type": "image"
+				},
+				{
+					"slug": "favicon",
+					"label": "Favicon (browser tab icon)",
+					"type": "image"
+				}
+			]
+		},
+		{
+			"slug": "page_home",
+			"label": "Home Page",
+			"labelSingular": "Home Page",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"group": "Pages",
+			"sortOrder": 20,
+			"titleField": "seo_title",
+			"admin": {
+				"quickCreate": false
+			},
+			"description": "Single entry. The landing page.",
+			"fields": [
+				{
+					"slug": "seo_title",
+					"label": "Browser tab title (SEO)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "headline",
+					"label": "Headline lettering image",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "tagline",
+					"label": "Tagline lettering image",
+					"type": "image"
+				},
+				{
+					"slug": "collage",
+					"label": "Collage image",
+					"type": "image"
+				},
+				{
+					"slug": "collage_opacity",
+					"label": "Collage opacity (0 = invisible, 1 = solid)",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 1
+					}
+				}
+			]
+		},
+		{
+			"slug": "page_archives",
+			"label": "Archives Page (Work)",
+			"labelSingular": "Archives Page",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"group": "Pages",
+			"sortOrder": 30,
+			"titleField": "seo_title",
+			"admin": {
+				"quickCreate": false
+			},
+			"description": "Single entry. Text and lettering for the work page. Projects and personal works are edited in their own lists.",
+			"fields": [
+				{
+					"slug": "seo_title",
+					"label": "Browser tab title (SEO)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "seo_description",
+					"label": "Search engine description (SEO)",
+					"type": "text",
+					"options": {
+						"rows": 2
+					}
+				},
+				{
+					"slug": "heading",
+					"label": "Heading lettering image",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "subtitle",
+					"label": "Subtitle",
+					"type": "string"
+				},
+				{
+					"slug": "intro",
+					"label": "Intro text (italic = red accent)",
+					"type": "portableText"
+				},
+				{
+					"slug": "kicker",
+					"label": "Kicker line (after intro)",
+					"type": "string"
+				},
+				{
+					"slug": "collab",
+					"label": "Collaboration text (italic = red accent)",
+					"type": "portableText"
+				},
+				{
+					"slug": "clients",
+					"label": "Client list lettering image",
+					"type": "image"
+				},
+				{
+					"slug": "artists",
+					"label": "Artist list lettering image",
+					"type": "image"
+				},
+				{
+					"slug": "personal_heading",
+					"label": "Personal work heading lettering image",
+					"type": "image"
+				},
+				{
+					"slug": "personal_subtitle",
+					"label": "Personal work subtitle",
+					"type": "string"
+				},
+				{
+					"slug": "personal_hint",
+					"label": "Personal work hint (e.g. click to expand)",
+					"type": "string"
+				},
+				{
+					"slug": "creature",
+					"label": "Decoration - creature",
+					"type": "image"
+				},
+				{
+					"slug": "star",
+					"label": "Decoration - star",
+					"type": "image"
+				},
+				{
+					"slug": "background",
+					"label": "Page background image",
+					"type": "image"
+				},
+				{
+					"slug": "background_opacity",
+					"label": "Background opacity (0 = invisible, 1 = solid)",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 1
+					}
+				}
+			]
+		},
+		{
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"description": "Client projects shown on the Archives page.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 40,
+			"admin": {
+				"listColumns": [
+					"sort",
+					"role"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "role",
+					"label": "Role / what you did",
+					"type": "string"
+				},
+				{
+					"slug": "link_label",
+					"label": "Link text (e.g. visit site)",
+					"type": "string"
+				},
+				{
+					"slug": "url",
+					"label": "Link (leave empty if the site is gone)",
+					"type": "url"
+				},
+				{
+					"slug": "image",
+					"label": "Screenshot",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "sort",
+					"label": "Order on the page (1 = first)",
+					"type": "integer",
+					"validation": {
+						"min": 0
+					},
+					"indexed": true
+				}
+			]
+		},
+		{
+			"slug": "personal_works",
+			"label": "Personal Works",
+			"labelSingular": "Personal Work",
+			"description": "Personal pieces (\"the unresolved\") shown as image collages on the Archives page.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 50,
+			"admin": {
+				"listColumns": [
+					"sort",
+					"link_label"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title (line breaks are kept)",
+					"type": "text",
+					"options": {
+						"rows": 3
+					},
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "blurb",
+					"label": "Blurb (line breaks are kept)",
+					"type": "text",
+					"options": {
+						"rows": 2
+					}
+				},
+				{
+					"slug": "link_label",
+					"label": "Link text (e.g. flip through)",
+					"type": "string"
+				},
+				{
+					"slug": "url",
+					"label": "Link (leave empty for none)",
+					"type": "url"
+				},
+				{
+					"slug": "text_align",
+					"label": "Text alignment",
+					"type": "select",
+					"validation": {
+						"options": [
+							"left",
+							"right"
+						]
+					},
+					"defaultValue": "left"
+				},
+				{
+					"slug": "text_x",
+					"label": "Text position from left (%)",
+					"type": "number"
+				},
+				{
+					"slug": "text_y",
+					"label": "Text position from top (%)",
+					"type": "number"
+				},
+				{
+					"slug": "text_w",
+					"label": "Text width (%)",
+					"type": "number"
+				},
+				{
+					"slug": "height",
+					"label": "Collage height (%)",
+					"type": "number"
+				},
+				{
+					"slug": "images",
+					"label": "Collage images",
+					"type": "repeater",
+					"validation": {
+						"minItems": 1,
+						"subFields": [
+							{
+								"slug": "image",
+								"label": "Image",
+								"type": "image",
+								"required": true
+							},
+							{
+								"slug": "x",
+								"label": "From left (%)",
+								"type": "number",
+								"required": true
+							},
+							{
+								"slug": "y",
+								"label": "From top (%)",
+								"type": "number",
+								"required": true
+							},
+							{
+								"slug": "w",
+								"label": "Width (%)",
+								"type": "number",
+								"required": true
+							},
+							{
+								"slug": "z",
+								"label": "Stacking order (higher = on top)",
+								"type": "integer"
+							}
+						]
+					}
+				},
+				{
+					"slug": "sort",
+					"label": "Order on the page (1 = first)",
+					"type": "integer",
+					"validation": {
+						"min": 0
+					},
+					"indexed": true
+				}
+			]
+		},
+		{
+			"slug": "page_narratives",
+			"label": "Narratives Page (Writing)",
+			"labelSingular": "Narratives Page",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"group": "Pages",
+			"sortOrder": 60,
+			"titleField": "seo_title",
+			"admin": {
+				"quickCreate": false
+			},
+			"description": "Single entry. Text and lettering for the writing page. Writings and reels are edited in their own lists.",
+			"fields": [
+				{
+					"slug": "seo_title",
+					"label": "Browser tab title (SEO)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "seo_description",
+					"label": "Search engine description (SEO)",
+					"type": "text",
+					"options": {
+						"rows": 2
+					}
+				},
+				{
+					"slug": "heading",
+					"label": "Heading lettering image",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "intro",
+					"label": "Intro text (italic = red accent)",
+					"type": "portableText"
+				},
+				{
+					"slug": "cta_label",
+					"label": "Button text",
+					"type": "string"
+				},
+				{
+					"slug": "cta_url",
+					"label": "Button link",
+					"type": "url"
+				},
+				{
+					"slug": "reel_heading",
+					"label": "Reels heading lettering image",
+					"type": "image"
+				},
+				{
+					"slug": "outro",
+					"label": "Outro text (italic = red accent)",
+					"type": "portableText"
+				},
+				{
+					"slug": "background",
+					"label": "Page background image",
+					"type": "image"
+				},
+				{
+					"slug": "background_opacity",
+					"label": "Background opacity (0 = invisible, 1 = solid)",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 1
+					}
+				}
+			]
+		},
+		{
+			"slug": "writings",
+			"label": "Writings",
+			"labelSingular": "Writing",
+			"description": "Essays and poems linked from the Narratives page.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 70,
+			"admin": {
+				"listColumns": [
+					"sort",
+					"featured"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "tagline",
+					"label": "Tagline",
+					"type": "text",
+					"options": {
+						"rows": 2
+					}
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt (line breaks are kept)",
+					"type": "text",
+					"options": {
+						"rows": 6
+					}
+				},
+				{
+					"slug": "link_label",
+					"label": "Link text (e.g. keep reading)",
+					"type": "string"
+				},
+				{
+					"slug": "url",
+					"label": "Link to the piece",
+					"type": "url"
+				},
+				{
+					"slug": "image",
+					"label": "Cover image",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "featured",
+					"label": "Featured (shown large at the top)",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "sort",
+					"label": "Order on the page (1 = first)",
+					"type": "integer",
+					"validation": {
+						"min": 0
+					},
+					"indexed": true
+				}
+			]
+		},
+		{
+			"slug": "reels",
+			"label": "Reels",
+			"labelSingular": "Reel",
+			"description": "Short vertical videos on the Narratives page.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 80,
+			"admin": {
+				"listColumns": [
+					"sort"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "poster",
+					"label": "Poster image (shown before the video plays)",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "video",
+					"label": "Video file (MP4)",
+					"type": "file",
+					"validation": {
+						"allowedMimeTypes": [
+							"video/mp4"
+						]
+					}
+				},
+				{
+					"slug": "video_width",
+					"label": "Video width (pixels)",
+					"type": "integer",
+					"validation": {
+						"min": 1
+					}
+				},
+				{
+					"slug": "video_height",
+					"label": "Video height (pixels)",
+					"type": "integer",
+					"validation": {
+						"min": 1
+					}
+				},
+				{
+					"slug": "video_duration",
+					"label": "Video length (seconds)",
+					"type": "number",
+					"validation": {
+						"min": 0
+					}
+				},
+				{
+					"slug": "sort",
+					"label": "Order on the page (1 = first)",
+					"type": "integer",
+					"validation": {
+						"min": 0
+					},
+					"indexed": true
+				}
+			]
+		},
+		{
+			"slug": "page_manifesto",
+			"label": "Manifesto Page (About)",
+			"labelSingular": "Manifesto Page",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"group": "Pages",
+			"sortOrder": 90,
+			"titleField": "seo_title",
+			"admin": {
+				"quickCreate": false
+			},
+			"description": "Single entry. The about page.",
+			"fields": [
+				{
+					"slug": "seo_title",
+					"label": "Browser tab title (SEO)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "seo_description",
+					"label": "Search engine description (SEO)",
+					"type": "text",
+					"options": {
+						"rows": 2
+					}
+				},
+				{
+					"slug": "heading",
+					"label": "Heading lettering image",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "bio",
+					"label": "Bio text (italic = red accent)",
+					"type": "portableText"
+				},
+				{
+					"slug": "bio_note",
+					"label": "Bio closing note",
+					"type": "string"
+				},
+				{
+					"slug": "woodcuts",
+					"label": "Woodcut prints image",
+					"type": "image"
+				},
+				{
+					"slug": "playlist_heading",
+					"label": "Playlist heading lettering image",
+					"type": "image"
+				},
+				{
+					"slug": "playlist_art",
+					"label": "Playlist artwork (scroll)",
+					"type": "image"
+				},
+				{
+					"slug": "playlist_intro",
+					"label": "Playlist intro text (italic = red accent)",
+					"type": "portableText"
+				},
+				{
+					"slug": "playlist_url",
+					"label": "Playlist link",
+					"type": "url"
+				},
+				{
+					"slug": "tracks",
+					"label": "Playlist tracks",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "title",
+								"label": "Song",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "artist",
+								"label": "Artist",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "background",
+					"label": "Page background image",
+					"type": "image"
+				},
+				{
+					"slug": "background_opacity",
+					"label": "Background opacity (0 = invisible, 1 = solid)",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 1
+					}
+				}
+			]
+		},
+		{
+			"slug": "page_correspondences",
+			"label": "Correspondences Page (Contact)",
+			"labelSingular": "Correspondences Page",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"group": "Pages",
+			"sortOrder": 100,
+			"titleField": "seo_title",
+			"admin": {
+				"quickCreate": false
+			},
+			"description": "Single entry. The contact page.",
+			"fields": [
+				{
+					"slug": "seo_title",
+					"label": "Browser tab title (SEO)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "seo_description",
+					"label": "Search engine description (SEO)",
+					"type": "text",
+					"options": {
+						"rows": 2
+					}
+				},
+				{
+					"slug": "heading",
+					"label": "Heading lettering image",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "title",
+					"label": "Title line",
+					"type": "string"
+				},
+				{
+					"slug": "email_intro",
+					"label": "Email intro text (italic = red accent)",
+					"type": "portableText"
+				},
+				{
+					"slug": "email_label",
+					"label": "Email button text",
+					"type": "string"
+				},
+				{
+					"slug": "follow_intro",
+					"label": "Follow intro text (italic = red accent)",
+					"type": "portableText"
+				},
+				{
+					"slug": "elsewhere_intro",
+					"label": "Elsewhere intro text (italic = red accent)",
+					"type": "portableText"
+				},
+				{
+					"slug": "footnote",
+					"label": "Footnote",
+					"type": "string"
+				},
+				{
+					"slug": "photos",
+					"label": "Scattered photos",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "image",
+								"label": "Photo (cut-out)",
+								"type": "image",
+								"required": true
+							},
+							{
+								"slug": "silhouette",
+								"label": "Silhouette (dark backing image)",
+								"type": "image"
+							},
+							{
+								"slug": "opacity",
+								"label": "Photo opacity (0 = invisible, 1 = solid)",
+								"type": "number"
+							},
+							{
+								"slug": "x",
+								"label": "From left (pixels)",
+								"type": "number",
+								"required": true
+							},
+							{
+								"slug": "y",
+								"label": "From top (pixels)",
+								"type": "number",
+								"required": true
+							},
+							{
+								"slug": "w",
+								"label": "Width (pixels)",
+								"type": "number",
+								"required": true
+							},
+							{
+								"slug": "rotate",
+								"label": "Rotation (degrees)",
+								"type": "number"
+							},
+							{
+								"slug": "z",
+								"label": "Stacking order (higher = on top)",
+								"type": "integer"
+							},
+							{
+								"slug": "phone_hidden",
+								"label": "Hide on phones",
+								"type": "boolean"
+							}
+						]
+					}
+				},
+				{
+					"slug": "ghost_image",
+					"label": "Ghost sticker - image",
+					"type": "image"
+				},
+				{
+					"slug": "ghost_x",
+					"label": "Ghost sticker - from left (pixels)",
+					"type": "number"
+				},
+				{
+					"slug": "ghost_y",
+					"label": "Ghost sticker - from top (pixels)",
+					"type": "number"
+				},
+				{
+					"slug": "ghost_w",
+					"label": "Ghost sticker - width (pixels)",
+					"type": "number"
+				},
+				{
+					"slug": "ghost_z",
+					"label": "Ghost sticker - stacking order",
+					"type": "integer"
+				},
+				{
+					"slug": "background",
+					"label": "Page background image",
+					"type": "image"
+				},
+				{
+					"slug": "background_opacity",
+					"label": "Background opacity (0 = invisible, 1 = solid)",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 1
+					}
+				}
+			]
+		}
+	]
+}

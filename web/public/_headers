@@ -1,0 +1,13 @@
+# Cloudflare Pages: long-lived caching for fingerprinted assets
+/_nuxt/*
+  Cache-Control: public, max-age=31536000, immutable
+/_fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/_ipx/*
+  Cache-Control: public, max-age=2592000
+/media/*
+  Cache-Control: public, max-age=2592000
+
+# Keep the pages.dev staging address out of search engines (the real domain is unaffected)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

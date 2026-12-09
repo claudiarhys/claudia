@@ -1,0 +1,8 @@
+.env
+.playwright-mcp
+node_modules/
+.idea/
+
+# large or raw material that stays on the machine it was collected on
+source-assets/original/
+migration/readymag/

@@ -1,0 +1,14 @@
+node_modules
+.nuxt
+.output
+.data
+dist
+public/media
+.env
+.media
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
