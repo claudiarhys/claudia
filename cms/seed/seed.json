@@ -258,7 +258,7 @@
 			"slug": "projects",
 			"label": "Projects",
 			"labelSingular": "Project",
-			"description": "Client projects shown on the Archives page.",
+			"description": "Client projects shown on the Archives page and in the web design section of the Portfolio page.",
 			"supports": [
 				"drafts",
 				"revisions"
@@ -286,6 +286,16 @@
 				{
 					"slug": "link_label",
 					"label": "Link text (e.g. visit site)",
+					"type": "string"
+				},
+				{
+					"slug": "portfolio_title",
+					"label": "Portfolio page - title (e.g. Laufey x 45press)",
+					"type": "string"
+				},
+				{
+					"slug": "portfolio_role",
+					"label": "Portfolio page - role line",
 					"type": "string"
 				},
 				{
@@ -930,6 +940,303 @@
 						"min": 0,
 						"max": 1
 					}
+				}
+			]
+		},
+		{
+			"slug": "page_portfolio",
+			"label": "Portfolio Page",
+			"labelSingular": "Portfolio Page",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"group": "Pages",
+			"sortOrder": 110,
+			"titleField": "seo_title",
+			"admin": {
+				"quickCreate": false
+			},
+			"description": "Single entry. The portfolio page (not linked from the site menu). Its web design projects come from the Projects list and its digital art from the Portfolio Art list.",
+			"fields": [
+				{
+					"slug": "seo_title",
+					"label": "Browser tab title (SEO)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "seo_description",
+					"label": "Search engine description (SEO)",
+					"type": "text",
+					"options": {
+						"rows": 2
+					}
+				},
+				{
+					"slug": "hello_start",
+					"label": "Greeting - first part (e.g. hi, i'm)",
+					"type": "string"
+				},
+				{
+					"slug": "hello_end",
+					"label": "Greeting - second part (e.g. claudia!)",
+					"type": "string"
+				},
+				{
+					"slug": "photo",
+					"label": "Hero photo",
+					"type": "image"
+				},
+				{
+					"slug": "ghost",
+					"label": "Ghost sticker image",
+					"type": "image"
+				},
+				{
+					"slug": "ghost_label",
+					"label": "Ghost sticker caption",
+					"type": "string"
+				},
+				{
+					"slug": "sticker_left",
+					"label": "Sticker - left",
+					"type": "image"
+				},
+				{
+					"slug": "sticker_right",
+					"label": "Sticker - right",
+					"type": "image"
+				},
+				{
+					"slug": "bio",
+					"label": "Bio text (italic = coloured highlight bar)",
+					"type": "portableText"
+				},
+				{
+					"slug": "cta_label",
+					"label": "Bio button text",
+					"type": "string"
+				},
+				{
+					"slug": "star",
+					"label": "Decoration - star",
+					"type": "image"
+				},
+				{
+					"slug": "web_heading_start",
+					"label": "Web design heading - first word",
+					"type": "string"
+				},
+				{
+					"slug": "web_heading_end",
+					"label": "Web design heading - second word",
+					"type": "string"
+				},
+				{
+					"slug": "web_intro",
+					"label": "Web design intro text (italic = the big hand-lettered line)",
+					"type": "portableText"
+				},
+				{
+					"slug": "labels",
+					"label": "Record labels (one name per line)",
+					"type": "text",
+					"options": {
+						"rows": 12
+					}
+				},
+				{
+					"slug": "artists_label",
+					"label": "Artists list heading",
+					"type": "string"
+				},
+				{
+					"slug": "artists",
+					"label": "Artists (one name per line)",
+					"type": "text",
+					"options": {
+						"rows": 18
+					}
+				},
+				{
+					"slug": "art_heading_start",
+					"label": "Digital art heading - first word",
+					"type": "string"
+				},
+				{
+					"slug": "art_heading_end",
+					"label": "Digital art heading - second word",
+					"type": "string"
+				},
+				{
+					"slug": "logo",
+					"label": "Closing logo lettering image",
+					"type": "image"
+				},
+				{
+					"slug": "buttons",
+					"label": "Closing buttons",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Button text",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "url",
+								"label": "Link (web address, mailto:name@example.com, or a site path such as /)",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "color",
+								"label": "Colour",
+								"type": "select",
+								"options": [
+									"pink",
+									"blue",
+									"green",
+									"outline"
+								],
+								"required": true
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "portfolio_art",
+			"label": "Portfolio Art",
+			"labelSingular": "Portfolio Art Piece",
+			"description": "Digital art pieces shown as image collages on the Portfolio page. Positions and sizes are in pixels on a 1024-pixel-wide page.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 120,
+			"admin": {
+				"listColumns": [
+					"sort",
+					"link_label"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "blurb",
+					"label": "Blurb",
+					"type": "string"
+				},
+				{
+					"slug": "link_label",
+					"label": "Link text (e.g. FLIP THROUGH!)",
+					"type": "string"
+				},
+				{
+					"slug": "url",
+					"label": "Link (leave empty for none)",
+					"type": "url"
+				},
+				{
+					"slug": "text_align",
+					"label": "Text alignment",
+					"type": "select",
+					"validation": {
+						"options": [
+							"left",
+							"right"
+						]
+					},
+					"defaultValue": "left"
+				},
+				{
+					"slug": "text_x",
+					"label": "Text position from left (pixels)",
+					"type": "integer"
+				},
+				{
+					"slug": "text_y",
+					"label": "Text position from top (pixels)",
+					"type": "integer"
+				},
+				{
+					"slug": "text_w",
+					"label": "Text width (pixels)",
+					"type": "integer"
+				},
+				{
+					"slug": "gap",
+					"label": "Space above this piece (pixels)",
+					"type": "integer"
+				},
+				{
+					"slug": "height",
+					"label": "Collage height (pixels)",
+					"type": "integer"
+				},
+				{
+					"slug": "images",
+					"label": "Collage images",
+					"type": "repeater",
+					"validation": {
+						"minItems": 1,
+						"subFields": [
+							{
+								"slug": "image",
+								"label": "Image",
+								"type": "image",
+								"required": true
+							},
+							{
+								"slug": "x",
+								"label": "From left (pixels)",
+								"type": "integer",
+								"required": true
+							},
+							{
+								"slug": "y",
+								"label": "From top (pixels)",
+								"type": "integer",
+								"required": true
+							},
+							{
+								"slug": "w",
+								"label": "Width (pixels)",
+								"type": "integer",
+								"required": true
+							},
+							{
+								"slug": "z",
+								"label": "Stacking order (higher = on top)",
+								"type": "integer"
+							},
+							{
+								"slug": "shadow",
+								"label": "Drop shadow",
+								"type": "boolean"
+							}
+						]
+					}
+				},
+				{
+					"slug": "sort",
+					"label": "Order on the page (1 = first)",
+					"type": "integer",
+					"validation": {
+						"min": 0
+					},
+					"indexed": true
 				}
 			]
 		}

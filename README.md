@@ -7,7 +7,8 @@ web/            Nuxt 4 front end, built to plain static files (nuxt generate)
 cms/            EmDash CMS (Astro on Cloudflare Workers + D1 + R2), admin at /_emdash/admin
 content/        content.json: snapshot of all text and layout values taken from the old site
 source-assets/  web-ready/ (cropped image masters), video/ (reels); original/ is kept out of git
-migration/      build_content.py (old site -> content.json), import-to-emdash.mjs (content.json -> CMS);
+migration/      build_content.py (old site -> content.json), import-to-emdash.mjs (content.json -> CMS),
+                apply-schema.mjs (bring a CMS that already has content up to cms/seed/seed.json);
                 the raw export from the old site (migration/readymag/) is kept out of git
 ```
 

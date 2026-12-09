@@ -35,6 +35,8 @@ export const COLLECTIONS = [
 	"reels",
 	"page_manifesto",
 	"page_correspondences",
+	"page_portfolio",
+	"portfolio_art",
 ];
 
 const API = "/_emdash/api";

@@ -15,7 +15,7 @@ The admin UI is at `http://localhost:4321/_emdash/admin`.
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | `astro.config.mjs`       | Astro config with `emdash()` integration, database, and storage                    |
 | `src/live.config.ts`     | EmDash loader registration (boilerplate -- don't modify)                           |
-| `seed/seed.json`         | Schema definition only (10 collections). Applied once, to an empty database        |
+| `seed/seed.json`         | Schema definition only (12 collections). Applied once, to an empty database        |
 | `emdash-env.d.ts`        | Generated types for collections (auto-regenerated on dev server start)             |
 | `src/plugins/deploy-hook.ts` | Native plugin: POSTs to `DEPLOY_HOOK_URL` after publish / unpublish / delete   |
 | `src/pages/`             | Only a minimal index and 404 that point to the admin                               |
@@ -48,7 +48,7 @@ Headless content store for the claudia rhys site. It serves only the admin UI an
 
 ## Schema
 
-Defined in `seed/seed.json`. Single-entry collections (EmDash has no singletons): `site`, `page_home`, `page_archives`, `page_narratives`, `page_manifesto`, `page_correspondences`. Lists: `projects`, `personal_works`, `writings`, `reels`. Nested lists are repeater fields.
+Defined in `seed/seed.json`. Single-entry collections (EmDash has no singletons): `site`, `page_home`, `page_archives`, `page_narratives`, `page_manifesto`, `page_correspondences`, `page_portfolio`. Lists: `projects`, `personal_works`, `writings`, `reels`, `portfolio_art`. Nested lists are repeater fields.
 
 The seed is applied only to an empty database. To change the schema of a database that already has content, change it in the admin (Content Types) or through `/_emdash/api/schema/...`, and keep `seed/seed.json` in step by hand.
 
