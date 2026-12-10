@@ -13,10 +13,13 @@ const links = [
 const tap = "phone:before:absolute phone:before:-inset-x-6 phone:before:-inset-y-9 phone:before:content-['']"
 
 // The opening sequence plays once per visit, not every time you come back to the page: the collage
-// is unveiled left to right (on the phone it slides past once, end to end), the lettering lands, then the nav.
+// is uncovered from right to left (on the phone it slides past once, end to end), the lettering lands, then the nav.
+// Its timings are the original's: see the animations in main.css.
 const played = useState('intro-played', () => false)
 const intro = ref(!played.value)
 onMounted(() => { played.value = true })
+const land = 'motion-safe:desk:animate-land motion-safe:phone:animate-land-phone'
+const settle = 'motion-safe:desk:animate-settle motion-safe:phone:animate-settle-phone'
 </script>
 
 <template>
@@ -30,13 +33,13 @@ onMounted(() => { played.value = true })
         <NuxtLink
           to="/" aria-current="page"
           class="absolute top-[1.878rem] left-[12.286rem] hidden text-[0.9rem] leading-12 tracking-[0.3rem] text-cream transition-colors hover:text-red phone:block"
-          :class="[tap, intro && 'motion-safe:animate-settle']"
+          :class="[tap, intro && settle]"
         >claudia rhys</NuxtLink>
         <NuxtLink
           v-for="l in links" :key="l.to" :to="l.to"
           class="absolute top-[2.43rem] left-(--dx) text-[1.1rem] leading-18 tracking-[0.244em] text-red hover:text-cream/80 desk:hover:nav-dots
             phone:top-[4.945rem] phone:left-(--px) phone:text-[0.9rem] phone:leading-12 phone:tracking-[0.1rem]"
-          :class="[tap, intro && 'motion-safe:animate-settle']"
+          :class="[tap, intro && settle]"
           :style="{ '--dx': `${l.dx / 10}rem`, '--px': `${l.px / 10}rem` }"
         >
           <span class="phone:hidden">{{ l.label }}</span><span class="hidden phone:inline">{{ l.short }}</span>
@@ -63,10 +66,10 @@ onMounted(() => { played.value = true })
       </div>
       <!-- the lettering fills boxes a hair off its own proportions, as it did on Readymag (hence object-cover);
            on the phone the tagline's box shows only the top 31 of its 38.5, leaving out the small red second line -->
-      <h1 class="absolute top-76 left-121 z-2 h-168 w-781 phone:top-217 phone:left-18 phone:h-61 phone:w-284" :class="intro && 'motion-safe:animate-land'">
+      <h1 class="absolute top-76 left-121 z-2 h-168 w-781 phone:top-217 phone:left-18 phone:h-61 phone:w-284" :class="intro && land">
         <Pic class="size-full object-cover" :image="home.headline" :dw="781" :pw="284" eager />
       </h1>
-      <p class="absolute top-387 left-[12.138rem] z-2 h-106 w-781 phone:top-278 phone:left-18 phone:h-31 phone:w-284 phone:overflow-hidden" :class="intro && 'motion-safe:animate-land'">
+      <p class="absolute top-387 left-[12.138rem] z-2 h-106 w-781 phone:top-278 phone:left-18 phone:h-31 phone:w-284 phone:overflow-hidden" :class="intro && land">
         <Pic class="size-full object-cover phone:absolute phone:top-[0.02rem] phone:left-[-0.038rem] phone:h-auto phone:w-[28.476rem] phone:max-w-none" :image="home.tagline" :dw="781" :pw="284" eager />
       </p>
     </div>

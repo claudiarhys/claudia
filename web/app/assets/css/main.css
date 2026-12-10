@@ -62,12 +62,16 @@
   --default-transition-timing-function: ease;
 
   --animate-appear: rise 0.2s both;
-  /* home page opening: the collage is unveiled left to right, the lettering lands, then the nav */
-  --animate-unveil: unveil 1.1s cubic-bezier(0.45, 0, 0.55, 1) both;
-  /* on the phone the collage (two copies side by side, resting on the second) slides one whole picture to the left instead */
+  /* home page opening, timed as on the original: after 0.6s the collage is uncovered from right to left over 3s
+     (there an ink sheet slid off it to the left), the lettering looms in at 3.04s and the nav swells in at 4.04s */
+  --animate-unveil: unveil 3s ease-in-out 0.6s backwards;
+  --animate-land: loom 0.8s ease-out 3.04s backwards;
+  --animate-settle: settle 1.2s ease-out 4.04s backwards;
+  /* on the phone the collage (two copies side by side, resting on the second) slides one whole picture to the left instead,
+     the lettering looms in at 2.8s and the nav only fades in, from 3s */
   --animate-pan: pan 3.5s linear both;
-  --animate-land: land 0.55s var(--ease-soft) 0.45s both;
-  --animate-settle: settle 0.5s var(--ease-soft) 0.85s both;
+  --animate-land-phone: loom 0.8s ease-out 2.8s backwards;
+  --animate-settle-phone: rise 0.8s ease-in 3s backwards;
   /* portfolio page; the marquee's duration is set per strip */
   --animate-marquee: marquee linear infinite;
   --animate-ghost: ghost-in 0.5s ease-out 0.7s both, ghost-loop 5s ease-in-out 1.2s infinite;
@@ -75,8 +79,8 @@
   @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
   @keyframes zoom-in { from { opacity: 0; transform: scale(1.5); } to { opacity: 1; transform: none; } }
   @keyframes loom { from { opacity: 0; transform: scale(2.56); } to { opacity: 1; transform: none; } }
-  @keyframes unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes land { from { opacity: 0; transform: scale(1.6); } to { opacity: 1; transform: none; } }
+  /* the sheet's right edge ran from the collage's right edge to 3 canvas px past its left one */
+  @keyframes unveil { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 -0.317%); } }
   @keyframes settle { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
   @keyframes marquee { to { transform: translateX(-50%); } }
   @keyframes pan { from { transform: translateX(50%); } }
