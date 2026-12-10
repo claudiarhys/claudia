@@ -96,13 +96,17 @@
 }
 
 /* Entrances; stagger them with animation-delay-<ms>. These are `inline` so that the delay is
-   read on the element being animated rather than once at the top of the page. */
+   read on the element being animated rather than once at the top of the page.
+   They fill backwards only: each ends where the element rests anyway, and one that kept hold of it afterwards
+   would leave its text drawn on a layer of its own, a pixel off here and there. */
 @theme inline {
-  --animate-rise: rise 0.6s var(--ease-soft) var(--animation-delay, 0s) both;
-  --animate-zoom-in: zoom-in 0.5s var(--ease-soft) var(--animation-delay, 0s) both;
+  --animate-rise: rise 0.6s var(--ease-soft) var(--animation-delay, 0s) backwards;
+  --animate-zoom-in: zoom-in 0.5s var(--ease-soft) var(--animation-delay, 0s) backwards;
   /* the original's own entrances: lettering comes in from 256%, text fades up slowly */
-  --animate-loom: loom 0.8s ease-out var(--animation-delay, 0s) both;
-  --animate-fade: rise 1.6s ease-out var(--animation-delay, 0s) both;
+  --animate-loom: loom 0.8s ease-out var(--animation-delay, 0s) backwards;
+  --animate-fade: rise var(--animation-duration, 1.6s) ease-out var(--animation-delay, 0s) backwards;
+  /* and the nav and the playlist swell from 80% */
+  --animate-swell: settle 1.2s ease-out var(--animation-delay, 0s) backwards;
 }
 
 @layer base {
@@ -167,9 +171,10 @@
   @apply inline-flex h-18 items-center justify-center border-[0.1rem] border-red bg-ink px-16 font-display text-[1rem] leading-18 font-bold tracking-[0.1rem] whitespace-nowrap text-cream transition-colors duration-1000 hover:bg-cream hover:text-ink;
 }
 
-/* round one- or two-letter button (the social links) */
+/* Round button with a few letters on it (the social links); under the mouse the colours swap at once, as on the original.
+   The line is as tall as the button, as it was there: give a button of another size the same `leading-<n>`. */
 @utility dot {
-  @apply inline-flex size-25 items-center justify-center rounded-full border-[0.1rem] border-transparent bg-red font-display text-[1.1rem] leading-none font-bold tracking-normal text-cream transition-colors hover:border-red hover:bg-cream hover:text-ink;
+  @apply inline-flex size-25 items-center justify-center rounded-full border-[0.1rem] border-transparent bg-red font-display text-[1.1rem] leading-25 font-bold tracking-normal text-cream hover:border-red hover:bg-cream hover:text-ink;
 }
 
 /* a text link: dotted underline, red under the mouse */
@@ -196,6 +201,17 @@
   &:hover {
     color: color-mix(in srgb, var(--color-cream) 80%, transparent);
     background-image: linear-gradient(to right, var(--color-red) 50%, transparent 50%);
+  }
+}
+
+/* The original's link style for dark words on parchment: ink dots at rest; under the mouse a solid red line, and the words go black at 80%. */
+@utility link-dots-ink {
+  padding-bottom: 0.1rem;
+  background: linear-gradient(to right, var(--color-ink) 50%, transparent 50%) 0 100% / 0.2rem 0.1rem repeat-x;
+
+  &:hover {
+    color: color-mix(in srgb, var(--color-black) 80%, transparent);
+    background-image: linear-gradient(var(--color-red), var(--color-red));
   }
 }
 
@@ -250,4 +266,9 @@
 
 @utility animation-delay-* {
   --animation-delay: calc(--value(integer) * 1ms);
+}
+
+/* how long an entrance takes, where it can be set (animate-fade) */
+@utility animation-duration-* {
+  --animation-duration: calc(--value(integer) * 1ms);
 }
