@@ -23,7 +23,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#2a2c31' },
       ],
-      noscript: [{ innerHTML: '<style>.reveal{opacity:1}</style>' }],
+      noscript: [{ innerHTML: '<style>[class*=reveal]{opacity:1!important;transform:none!important}</style>' }],
     },
     pageTransition: { name: 'page', mode: 'out-in' },
   },

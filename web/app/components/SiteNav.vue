@@ -2,16 +2,18 @@
 const route = useRoute()
 const isHome = computed(() => route.path === '/')
 
+// x: where each link starts on the desktop canvas
 const links = [
-  { to: '/archives/', label: 'archives', short: 'archive' },
-  { to: '/narratives/', label: 'narratives', short: 'narratives' },
-  { to: '/manifesto/', label: 'manifesto', short: 'manifesto' },
-  { to: '/correspondences/', label: 'correspondences', short: 'correspondences' },
+  { to: '/archives/', label: 'archives', short: 'archive', x: 308 },
+  { to: '/narratives/', label: 'narratives', short: 'narratives', x: 482 },
+  { to: '/manifesto/', label: 'manifesto', short: 'manifesto', x: 637.3 },
+  { to: '/correspondences/', label: 'correspondences', short: 'correspondences', x: 783.7 },
 ]
 
-const link = 'pointer-events-auto absolute top-24 font-display text-[1.1rem] leading-18 font-bold tracking-[0.265em] whitespace-nowrap underline-offset-[0.4rem] transition-colors phone:static phone:text-[0.95rem] phone:leading-14 phone:tracking-[0.12em]'
-// the page you are on
-const current = 'underline decoration-dotted decoration-[0.1rem]'
+// Under the mouse a link dims to 80% cream and gets a row of red dots (desktop; see nav-dots in main.css).
+const link = 'pointer-events-auto absolute top-24 font-display text-[1.1rem] leading-18 font-bold tracking-[0.244em] whitespace-nowrap hover:text-cream/80 desk:hover:nav-dots phone:static phone:text-[0.95rem] phone:leading-14 phone:tracking-[0.12em] phone:underline-offset-[0.4rem]'
+// the page you are on: the same dots in cream, always there
+const current = 'desk:nav-dots desk:[--dots:var(--color-cream)] phone:underline phone:decoration-dotted phone:decoration-[0.1rem]'
 </script>
 
 <template>
@@ -20,11 +22,11 @@ const current = 'underline decoration-dotted decoration-[0.1rem]'
     <nav class="canvas h-0 phone:flex phone:h-auto phone:flex-wrap phone:justify-between phone:px-12 phone:pt-16" aria-label="main">
       <NuxtLink
         to="/" :aria-current="isHome ? 'page' : undefined"
-        :class="[link, 'left-138 text-cream hover:text-red phone:mb-14 phone:shrink-0 phone:basis-full phone:text-center', isHome && current]"
+        :class="[link, 'left-138 text-cream phone:mb-14 phone:shrink-0 phone:basis-full phone:text-center', isHome && current]"
       >claudia rhys</NuxtLink>
       <NuxtLink
-        v-for="(l, i) in links" :key="l.to" :to="l.to" :active-class="current"
-        :class="[link, 'left-[calc(var(--x)*1rem)] text-red hover:text-cream']" :style="{ '--x': [30.8, 48.2, 63.6, 78.2][i] }"
+        v-for="l in links" :key="l.to" :to="l.to" :active-class="current"
+        :class="[link, 'left-(--x) text-red']" :style="{ '--x': `${l.x / 10}rem` }"
       >
         <span class="phone:hidden">{{ l.label }}</span><span class="hidden phone:inline">{{ l.short }}</span>
       </NuxtLink>

@@ -34,7 +34,7 @@ onMounted(() => { played.value = true })
         >claudia rhys</NuxtLink>
         <NuxtLink
           v-for="l in links" :key="l.to" :to="l.to"
-          class="absolute top-[2.43rem] left-(--dx) text-[1.1rem] leading-18 tracking-[0.244em] text-red transition-colors hover:text-cream
+          class="absolute top-[2.43rem] left-(--dx) text-[1.1rem] leading-18 tracking-[0.244em] text-red hover:text-cream/80 desk:hover:nav-dots
             phone:top-[4.945rem] phone:left-(--px) phone:text-[0.9rem] phone:leading-12 phone:tracking-[0.1rem]"
           :class="[tap, intro && 'motion-safe:animate-settle']"
           :style="{ '--dx': `${l.dx / 10}rem`, '--px': `${l.px / 10}rem` }"

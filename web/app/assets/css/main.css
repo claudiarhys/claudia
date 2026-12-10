@@ -74,6 +74,7 @@
 
   @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
   @keyframes zoom-in { from { opacity: 0; transform: scale(1.5); } to { opacity: 1; transform: none; } }
+  @keyframes loom { from { opacity: 0; transform: scale(2.56); } to { opacity: 1; transform: none; } }
   @keyframes unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes land { from { opacity: 0; transform: scale(1.6); } to { opacity: 1; transform: none; } }
   @keyframes settle { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
@@ -99,6 +100,9 @@
 @theme inline {
   --animate-rise: rise 0.6s var(--ease-soft) var(--animation-delay, 0s) both;
   --animate-zoom-in: zoom-in 0.5s var(--ease-soft) var(--animation-delay, 0s) both;
+  /* the original's own entrances: lettering comes in from 256%, text fades up slowly */
+  --animate-loom: loom 0.8s ease-out var(--animation-delay, 0s) both;
+  --animate-fade: rise 1.6s ease-out var(--animation-delay, 0s) both;
 }
 
 @layer base {
@@ -168,6 +172,38 @@
   @apply underline decoration-dotted decoration-[0.07rem] underline-offset-[0.25rem] hover:text-red;
 }
 
+/* A text link as on the original: nothing under it until the mouse is over it, then it dims and
+   gets a row of red dots (1 canvas pixel on, 1 off) along the foot of the text. */
+@utility link-dots {
+  padding-bottom: 0.1rem;
+
+  &:hover {
+    color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+    background: linear-gradient(to right, var(--color-red) 50%, transparent 50%) 0 100% / 0.2rem 0.1rem repeat-x;
+  }
+}
+
+/* The same row of dots under a nav link (which has to be positioned). It hangs where the font's own
+   box ends, 0.606em below the middle of the line, and stops short of the last letter's tracking.
+   Red unless --dots says otherwise. */
+@utility nav-dots {
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(50% + 0.606em);
+    right: 0.244em;
+    left: 0;
+    height: 0.1rem;
+    background: linear-gradient(to right, var(--dots, var(--color-red)) 50%, transparent 50%) 0 0 / 0.2rem 100% repeat-x;
+  }
+}
+
+/* the little holographic ghost that follows the mouse over the personal work */
+@utility cursor-ghost {
+  cursor: url('../img/cursor-ghost.png'), auto;
+  cursor: image-set(url('../img/cursor-ghost.png') 1x, url('../img/cursor-ghost@2x.png') 2x), auto;
+}
+
 /* fades in the first time it scrolls into view (the v-reveal directive adds is-in, see plugins/reveal.ts) */
 @utility reveal {
   opacity: 0;
@@ -177,6 +213,21 @@
 
   @media (prefers-reduced-motion: reduce) {
     opacity: 1;
+    transition: none;
+  }
+}
+
+/* the same, arriving from 256% as the original's lettering does */
+@utility reveal-loom {
+  opacity: 0;
+  transform: scale(2.56);
+  transition: opacity 0.8s ease-out 0.1s, transform 0.8s ease-out 0.1s;
+
+  &.is-in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 }
