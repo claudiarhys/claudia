@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const route = useRoute()
 const isHome = computed(() => route.path === '/')
+// The correspondences canvas is shorter than most windows and sits in the middle of the window's height: the nav goes down with it.
+const centred = computed(() => route.path.startsWith('/correspondences'))
 
 // x: where each link starts on the desktop canvas
 const links = [
@@ -19,7 +21,7 @@ const current = 'desk:nav-dots desk:[--dots:var(--color-cream)] phone:underline 
 <template>
   <!-- On the home page the nav is part of the composition instead (see pages/index.vue).
        On the desktop canvas it swells in from 80% a moment after each page opens, as on the original: hence the key. -->
-  <header class="pointer-events-none absolute inset-x-0 top-0 z-30" :class="isHome && 'hidden'">
+  <header class="pointer-events-none absolute inset-x-0 top-0 z-30" :class="[isHome && 'hidden', centred && 'desk:top-[max(0rem,calc(50dvh-28.25rem))]']">
     <nav :key="route.path" class="canvas h-0 animation-delay-800 desk:origin-[51.1rem_3.7rem] desk:motion-safe:animate-swell phone:flex phone:h-auto phone:flex-wrap phone:justify-between phone:px-12 phone:pt-16" aria-label="main">
       <NuxtLink
         to="/" :aria-current="isHome ? 'page' : undefined"
