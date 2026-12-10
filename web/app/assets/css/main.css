@@ -125,6 +125,8 @@
     font-size: 1rem;
     line-height: 1.3;
     letter-spacing: 0.1rem;
+    /* the original set its text without ligatures: "fi" and "fl" are two letters, a little wider */
+    font-feature-settings: 'liga' 0, 'dlig' 0, 'hlig' 0, 'rlig' 0;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -158,8 +160,11 @@
   @apply relative mx-auto w-1024 shrink-0 phone:w-320;
 }
 
+/* Turns cream under the mouse, slowly, as on the original. Where the original gave a button a set width,
+   add `w-<n> px-0 pl-1`: its words sat one pixel right of centre, which makes up for the tracking after the last letter.
+   The line is as tall as the button, as it was there: give a button of another height the same `leading-<n>`. */
 @utility btn {
-  @apply inline-flex h-18 items-center justify-center border-[0.1rem] border-red bg-ink px-16 font-display text-[1rem] leading-none font-bold tracking-[0.1rem] whitespace-nowrap text-cream transition-colors hover:bg-cream hover:text-ink;
+  @apply inline-flex h-18 items-center justify-center border-[0.1rem] border-red bg-ink px-16 font-display text-[1rem] leading-18 font-bold tracking-[0.1rem] whitespace-nowrap text-cream transition-colors duration-1000 hover:bg-cream hover:text-ink;
 }
 
 /* round one- or two-letter button (the social links) */
@@ -180,6 +185,17 @@
   &:hover {
     color: color-mix(in srgb, var(--color-cream) 80%, transparent);
     background: linear-gradient(to right, var(--color-red) 50%, transparent 50%) 0 100% / 0.2rem 0.1rem repeat-x;
+  }
+}
+
+/* The original's other link style: the dots are there from the start, in cream, and turn red under the mouse. */
+@utility link-dots-lit {
+  padding-bottom: 0.1rem;
+  background: linear-gradient(to right, var(--color-cream) 50%, transparent 50%) 0 100% / 0.2rem 0.1rem repeat-x;
+
+  &:hover {
+    color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+    background-image: linear-gradient(to right, var(--color-red) 50%, transparent 50%);
   }
 }
 

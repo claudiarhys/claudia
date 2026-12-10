@@ -8,12 +8,13 @@ into:
 Run:  python migration/build_content.py
 """
 import glob
+import io
 import json
 import os
 import re
 import sys
 
-from PIL import Image
+from PIL import Image, ImageCms
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RM = os.path.join(ROOT, "migration", "readymag")
@@ -66,7 +67,20 @@ def src_path(url):
     return p
 
 
+def to_srgb(im):
+    """Pictures saved with another colour profile (the reel posters are screenshots carrying the screen's own)
+    are converted to sRGB; the files written here carry no profile, so their colours would shift otherwise."""
+    icc = im.info.get("icc_profile")
+    if not icc or im.mode not in ("RGB", "RGBA"):
+        return im
+    try:
+        return ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"), outputMode=im.mode)
+    except ImageCms.PyCMSError:
+        return im
+
+
 def save(name, im, used, note, max_w):
+    im = to_srgb(im)
     if im.width > max_w:
         im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
     has_alpha = im.mode in ("RGBA", "LA", "P") and im.convert("RGBA").getextrema()[3][0] < 255
