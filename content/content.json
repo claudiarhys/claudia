@@ -1641,6 +1641,13 @@
       "alt": "a holographic ghost sticker"
      },
      "ghost_label": "enter my brain!",
+     "phone_note": "bha mi 's a' chnoc\no chunnaic mi thu",
+     "phone_star": {
+      "file": "portfolio-phone-star.png",
+      "width": 975,
+      "height": 1187,
+      "alt": ""
+     },
      "sticker_left": {
       "file": "portfolio-sticker-kid.png",
       "width": 400,

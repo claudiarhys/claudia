@@ -383,6 +383,9 @@ add(
     photo=pic("portfolio-hero-photo", P, "e67bac", "claudia as a kid, sitting down", max_w=700, note="photo inside the hi, i'm claudia! headline"),
     ghost=pic("portfolio-ghost", P, "3293b7", "a holographic ghost sticker", max_w=452, note="floating ghost that links to the main site"),
     ghost_label="enter my brain!",
+    # the phone layout alone has these: a line of Gaelic in the top corner, and a paper star (shown four times)
+    phone_note="\n".join(lines(P, "7fbc97")),
+    phone_star=pic("portfolio-phone-star", P, "76bbd9", "", max_w=975, note="paper star on the phone layout"),
     sticker_left=pic("portfolio-sticker-kid", P, "0f5632", "", max_w=400, note="small cut-out beside the bio"),
     sticker_right=pic("portfolio-sticker-alien", P, "5f4fcb", "", max_w=300, note="alien sticker beside the bio"),
     # one paragraph, eight lines; the highlighted phrases get the coloured bars

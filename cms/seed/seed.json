@@ -999,6 +999,16 @@
 					"type": "string"
 				},
 				{
+					"slug": "phone_note",
+					"label": "Phone only: small lines in the top corner (one per line)",
+					"type": "text"
+				},
+				{
+					"slug": "phone_star",
+					"label": "Phone only: paper star (shown four times down the page)",
+					"type": "image"
+				},
+				{
 					"slug": "sticker_left",
 					"label": "Sticker - left",
 					"type": "image"

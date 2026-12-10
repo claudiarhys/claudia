@@ -1,6 +1,6 @@
 # Images
 
-94 files in `web-ready/`, 59.6 MB in total. Already cropped and resized from the Readymag originals in `original/`.
+95 files in `web-ready/`, 60.5 MB in total. Already cropped and resized from the Readymag originals in `original/`.
 
 | file | size | px | page | what it is |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@
 | portfolio-hush-now-creature-vol-1-4.jpg | 923 KB | 1275x1645 | portfolio | portfolio collage (opens in lightbox) |
 | personal-i-found-god-at-a-stoplight-2.jpg | 922 KB | 1493x2400 | archives | personal work collage (opens in lightbox) |
 | personal-i-found-god-at-a-stoplight-4.jpg | 900 KB | 1800x1446 | archives | personal work collage (opens in lightbox) |
+| portfolio-phone-star.png | 897 KB | 975x1187 | portfolio | paper star on the phone layout |
 | contact-pigeon-back.png | 894 KB | 1640x1575 | correspondences | draggable cut-out photo |
 | personal-things-i-do-when-i-get-bored-5.jpg | 851 KB | 1800x2392 | archives | personal work collage (opens in lightbox) |
 | portfolio-doodles-stuff-like-that-2.jpg | 847 KB | 1800x2379 | portfolio | portfolio collage (opens in lightbox) |

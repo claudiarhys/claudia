@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // An endlessly scrolling line of names. Pauses under the mouse and can be dragged sideways.
-const props = withDefaults(defineProps<{ items: string[], label?: string, seconds?: number }>(), { seconds: 60 })
+// `seconds` is how long one pass takes; `phoneSeconds` the same on the phone canvas, where it differs.
+const props = withDefaults(defineProps<{ items: string[], label?: string, seconds?: number, phoneSeconds?: number }>(), { seconds: 60 })
 
 const track = ref<HTMLElement>()
 const anim = () => track.value?.getAnimations()[0]
@@ -16,7 +17,7 @@ function down(e: PointerEvent) {
 function move(e: PointerEvent) {
   const a = anim()
   if (!drag || !a || !track.value) return
-  const loop = props.seconds * 1000
+  const loop = Number(a.effect?.getComputedTiming().duration) || props.seconds * 1000
   const t = drag.t - ((e.clientX - drag.x) / (track.value.scrollWidth / 2)) * loop
   a.currentTime = ((t % loop) + loop) % loop
 }
@@ -37,7 +38,7 @@ const hover = (on: boolean, e: PointerEvent) => {
     @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up"
     @pointerenter="hover(true, $event)" @pointerleave="hover(false, $event)"
   >
-    <div ref="track" class="flex w-max whitespace-nowrap will-change-transform motion-safe:animate-marquee" :style="{ animationDuration: `${seconds}s` }">
+    <div ref="track" class="flex w-max whitespace-nowrap will-change-transform motion-safe:animate-marquee [--secs:var(--desk-secs)] phone:[--secs:var(--phone-secs)]" :style="{ '--desk-secs': `${seconds}s`, '--phone-secs': `${phoneSeconds ?? seconds}s` }">
       <span v-for="n in 2" :key="n" class="flex-none whitespace-pre" :aria-hidden="n === 2 ? 'true' : undefined">
         <strong v-if="label" class="font-normal text-blue">{{ label }} </strong><template v-for="item in items" :key="item">{{ item }} | </template>
       </span>
